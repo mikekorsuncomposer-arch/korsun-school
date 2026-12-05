@@ -376,3 +376,5 @@ body:not(.vocal) footer form.sub .btn.fill{}
 .top .wrap .nav+.langs{margin-left:14px}
 .mnav .langs{margin:0 0 14px;justify-content:center}
 @media (max-width:980px){.top .langs{display:none}}
+br.mbr{display:none}
+@media (max-width:600px){br.mbr{display:inline}}
