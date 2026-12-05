@@ -21,11 +21,11 @@ const T={
 let CUR='usd',GEO='';
 function renderPrices(){
   document.querySelectorAll('[data-p]').forEach(el=>{const tier=el.closest('[data-tier]');const tn=tier?tier.dataset.tier:'pro';const P=T[tn][T[tn][CUR]?CUR:'eur'];const k=el.dataset.p;const v=P&&P[k];el.textContent=v?(k.endsWith('per')?v+' за занятие':v):'—'});
-  document.querySelectorAll('.curseg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.cur===CUR||(CUR==='uah'&&b.dataset.cur==='eur'&&!b.parentNode.querySelector('[data-cur=uah]')));const c=b.dataset.cur;b.hidden=!b.dataset.always&&(c==='rub'&&GEO!=='RU'&&CUR!=='rub')||(c==='uah'&&GEO!=='UA'&&CUR!=='uah')});
+  const vocalOn=!!document.querySelector('.tierpane[data-tier="vocal"]:not([hidden])');document.querySelectorAll('.curseg button').forEach(b=>{b.hidden=(b.dataset.cur==='uah'&&vocalOn)});document.querySelectorAll('.curseg button').forEach(b=>{const c=b.dataset.cur;const noUah=!b.parentNode.querySelector('[data-cur=uah]:not([hidden])');b.setAttribute('aria-pressed',c===CUR||(CUR==='uah'&&noUah&&c==='eur'))});
 }
 document.querySelectorAll('.curseg button').forEach(b=>b.onclick=()=>{CUR=b.dataset.cur;renderPrices();try{localStorage.setItem('cur',CUR)}catch(e){}});
 /* tier tabs on prices page */
-document.querySelectorAll('.tiertabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tiertabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.tierpane').forEach(p=>p.hidden=p.dataset.tier!==b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}});
+document.querySelectorAll('.tiertabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tiertabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.tierpane').forEach(p=>p.hidden=p.dataset.tier!==b.dataset.t);renderPrices();try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}});
 (function(){const h=location.hash.slice(1);const b=document.querySelector('.tiertabs button[data-t="'+h+'"]');if(b)b.click()})();
 
 const RUTZ=/^(Europe\/(Moscow|Samara|Kaliningrad|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
@@ -35,7 +35,7 @@ function applyGeo(cc){
   const q=new URLSearchParams(location.search).get('cur');
   let saved=null;try{saved=localStorage.getItem('cur')}catch(e){}
   if(q&&T.pro[q])CUR=q;
-  else if(saved&&T.pro[saved]&&!((saved==='rub'&&GEO!=='RU')||(saved==='uah'&&GEO!=='UA')))CUR=saved;
+  else if(saved&&T.pro[saved])CUR=saved;
   else if(GEO==='RU')CUR='rub';else if(GEO==='UA')CUR='uah';
   else{let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}CUR=/^Europe\//.test(tz)?'eur':'usd'}
   renderPrices();
