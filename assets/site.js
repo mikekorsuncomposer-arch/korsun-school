@@ -15,13 +15,14 @@ const T={
       uah:{single:'1 400 ₴',p4:'4 800 ₴',p4o:'5 500 ₴',p4per:'1 200 ₴',p8:'8 500 ₴',p8o:'11 000 ₴',p8per:'1 060 ₴'}},
  vocal:{usd:{m45:'$28',single:'$35',p4:'$118',p4o:'$140',p4per:'$29.5',p8:'$212',p8o:'$280',p8per:'$26.5',mentor:'$295'},
       eur:{m45:'€26',single:'€32',p4:'€108',p4o:'€128',p4per:'€27',p8:'€194',p8o:'€256',p8per:'€24',mentor:'€270'},
-      rub:{m45:'1 500 ₽',single:'1 800 ₽',p4:'6 800 ₽',p4o:'7 200 ₽',p4per:'1 700 ₽',p8:'12 800 ₽',p8o:'14 400 ₽',p8per:'1 600 ₽',mentor:'20 000 ₽'}}
+      rub:{m45:'1 500 ₽',single:'1 800 ₽',p4:'6 800 ₽',p4o:'7 200 ₽',p4per:'1 700 ₽',p8:'12 800 ₽',p8o:'14 400 ₽',p8per:'1 600 ₽',mentor:'20 000 ₽'},
+      uah:{m45:'1 300 ₴',single:'1 600 ₴',p4:'5 400 ₴',p4o:'6 400 ₴',p4per:'1 350 ₴',p8:'9 800 ₴',p8o:'12 900 ₴',p8per:'1 225 ₴',mentor:'13 500 ₴'}}
 };
-/* UAH: курс 46 ₴/$, округление до ближайшей сотни; вокал в гривнах не показываем (для UA — евро) */
+/* UAH: курс 46 ₴/$, округление до ближайшей сотни */
 let CUR='usd',GEO='';
 function renderPrices(){
   document.querySelectorAll('[data-p]').forEach(el=>{const tier=el.closest('[data-tier]');const tn=tier?tier.dataset.tier:'pro';const P=T[tn][T[tn][CUR]?CUR:'eur'];const k=el.dataset.p;const v=P&&P[k];el.textContent=v?(k.endsWith('per')?v+' за занятие':v):'—'});
-  const vocalOn=!!document.querySelector('.tierpane[data-tier="vocal"]:not([hidden])');document.querySelectorAll('.curseg button').forEach(b=>{b.hidden=(b.dataset.cur==='uah'&&vocalOn)});document.querySelectorAll('.curseg button').forEach(b=>{const c=b.dataset.cur;const noUah=!b.parentNode.querySelector('[data-cur=uah]:not([hidden])');b.setAttribute('aria-pressed',c===CUR||(CUR==='uah'&&noUah&&c==='eur'))});
+  document.querySelectorAll('.curseg button').forEach(b=>{b.hidden=false});document.querySelectorAll('.curseg button').forEach(b=>{const c=b.dataset.cur;const noUah=!b.parentNode.querySelector('[data-cur=uah]:not([hidden])');b.setAttribute('aria-pressed',c===CUR||(CUR==='uah'&&noUah&&c==='eur'))});
 }
 document.querySelectorAll('.curseg button').forEach(b=>b.onclick=()=>{CUR=b.dataset.cur;renderPrices();try{localStorage.setItem('cur',CUR)}catch(e){}});
 /* tier tabs on prices page */
