@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="img/logo-mark.png">
+<title>Практикум: тренажёры слуха и голоса | KORSUN Music School</title>
+<meta name="description" content="Бесплатные музыкальные тренажёры в браузере: интервалы и аккорды на слух, генератор прогрессий, частотный тренажёр, распевки и тюнер для голоса, аккорды мандолины.">
+<meta property="og:title" content="Практикум: тренажёры слуха и голоса | KORSUN Music School">
+<meta property="og:description" content="Бесплатные музыкальные тренажёры в браузере: интервалы и аккорды на слух, генератор прогрессий, частотный тренажёр, распевки и тюнер для голоса, аккорды мандолины.">
+<meta property="og:image" content="https://korsunmusicschool.com/img/hero.jpg">
+<meta property="og:url" content="https://korsunmusicschool.com/practicum.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://korsunmusicschool.com/practicum.html">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/extra.css">
+</head>
+<body class="">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="KORSUN Music School"><img src="img/logo-mark.png" alt="" width="383" height="269"><span>KORSUN</span><small>MUSIC SCHOOL</small></a>
+    <nav class="nav"><a href="directions.html" data-c="m2">Направления</a><a href="courses.html" data-c="m3">Курсы</a><a href="practicum.html" data-c="m4" class=on>Практикум</a><a href="blog.html" data-c="m5">Блог</a><a href="prices.html" data-c="m6">Цены</a><a href="teachers.html" data-c="m7">Преподаватели</a></nav>
+    <a class="cta-s" href="consultation.html" data-c="cta">Записаться</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="mnav"><div class="wrap"><a href="directions.html" data-c="m2">Направления</a><a href="courses.html" data-c="m3">Курсы</a><a href="practicum.html" data-c="m4">Практикум</a><a href="blog.html" data-c="m5">Блог</a><a href="prices.html" data-c="m6">Цены</a><a href="teachers.html" data-c="m7">Преподаватели</a><a href="reviews.html" data-c="m9">Отзывы</a><a href="faq.html" data-c="m10">Вопросы</a><a href="materials.html" data-c="m11">Материалы</a><a href="consultation.html" data-c="m12">Консультация</a><a class="btn fill" href="consultation.html" data-c="cta">Записаться</a></div></nav>
+<main>
+<section class="phero" style="--c:var(--t5)"><div class="wrap">
+<div class="crumbs"><a href="index.html">Главная</a> / Практикум</div>
+<span class="eb" style="margin-top:22px">Практикум</span>
+<h1>Тренируйте слух <em>каждый день</em></h1>
+<p class="lede">Бесплатные тренажёры прямо в браузере. Пять минут в день, и через месяц вы слышите музыку по-другому. Включите звук.</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><a class="btn line" style="padding:8px 13px;font-size:13.5px" href="#ear">Интервалы и аккорды</a><a class="btn line" style="padding:8px 13px;font-size:13.5px" href="#prog">Прогрессии</a><a class="btn line" style="padding:8px 13px;font-size:13.5px" href="#freqt">Частоты</a><a class="btn line" style="padding:8px 13px;font-size:13.5px" href="#voice">Голос и дыхание</a><a class="btn line" style="padding:8px 13px;font-size:13.5px" href="#mand">Мандолина</a></div>
+</div></section><div class="divider"></div>
+<section><div class="wrap"><div class="tools">
+<div class="trainer tool" id="trainer"><h3 id="ear">Интервалы и аккорды на слух</h3><p class="sub">Слушайте и угадывайте интервал или тип аккорда.</p>
+<div class="row"><div class="seg mode"><button data-m="int" aria-pressed="true">Интервалы</button><button data-m="chord" aria-pressed="false">Аккорды</button></div>
+<button class="btn fill play" style="padding:10px 18px">▶ Слушать</button><button class="btn line nxt" style="padding:10px 18px">Следующий</button><span class="score">0 / 0</span></div>
+<div class="ans"></div><p class="fb">Нажмите «Слушать»</p></div>
+
+<div class="trainer tool" id="progen"><h3 id="prog">Генератор прогрессий</h3><p class="sub">Выберите тональность и настроение: получите прогрессию с ступенями и сыграйте её.</p>
+<div class="row"><select class="inl" name="key"><option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option><option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option><option value="8">G#</option><option value="9" selected>A</option><option value="10">A#</option><option value="11">B</option></select><select class="inl" name="mood"><option value="pop">Поп / светлое</option><option value="cine">Кино / минор</option><option value="epic">Эпик / трейлер</option><option value="dark">Тёмное / саспенс</option></select>
+<button class="btn fill gen" style="padding:10px 18px">Сгенерировать</button><button class="btn line pl" style="padding:10px 18px">▶ Сыграть</button></div>
+<div class="chords"></div></div>
+
+<div class="trainer tool" id="freq"><h3 id="freqt">Частотный тренажёр для сведения</h3><p class="sub">В шуме поднята одна частота на +12 дБ. Сравните с ровным звуком и угадайте частоту. Лучше в наушниках, на средней громкости.</p>
+<div class="row"><button class="btn fill play" style="padding:10px 18px">▶ С подъёмом</button><button class="btn line flat" style="padding:10px 18px">Ровно</button><button class="btn line nxt" style="padding:10px 18px">Следующий</button><span class="score">0 / 0</span></div>
+<div class="ans" style="grid-template-columns:repeat(7,1fr)"></div><p class="fb">Нажмите «С подъёмом»</p></div>
+
+<div class="trainer tool" id="breath" style="border-color:rgba(231,163,184,.35)"><h3 id="voice" style="color:var(--pk)">Дыхание для голоса</h3><p class="sub">Дышите вместе с кругом: он растёт на вдохе и сжимается на выдохе. Скоро упражнения будет вести голос Александры Корсун.</p>
+<div class="breath"><div class="bstage"><div class="bcircle"></div><div><span class="bphase">Готовы?</span><span class="bcount"></span></div></div>
+<div><div class="row"><select class="inl" name="mode"><option value="calm">Спокойное дыхание (4–2–6)</option><option value="sss">Долгий выдох на «сссс»</option><option value="stair">Ступенчатый выдох</option><option value="box">Квадрат перед выступлением</option></select><button class="btn fill go" style="padding:10px 18px">▶ Начать</button></div>
+<p class="fb">Сядьте или встаньте прямо, плечи свободны. Вдох носом, без подъёма плеч.</p></div></div></div>
+
+<div class="trainer tool" id="exhale" style="border-color:rgba(231,163,184,.35)"><h3 style="color:var(--pk)">Ровный выдох</h3><p class="sub">Сделайте вдох и тяните «сссс» в микрофон. Тренажёр покажет, сколько длился выдох и насколько он был ровным.</p>
+<button class="btn fill go" style="padding:10px 18px">🎤 Начать</button><canvas></canvas><div class="res"></div><p class="fb">Микрофон выключен</p></div>
+
+<div class="trainer tool" id="warm" style="border-color:rgba(231,163,184,.35)"><h3 style="color:var(--pk)">Распевки для голоса</h3><p class="sub">Пианино играет аккорд и упражнение, затем поднимается на полтона. Пойте на «а», «у» или «ми».</p>
+<div class="row"><select class="inl" name="pat"><option value="five">1-2-3-4-5-4-3-2-1</option><option value="arp">Арпеджио 1-3-5-8-5-3-1</option><option value="three">1-2-3-2-1</option><option value="oct">Октава 1-8-1</option></select>
+<select class="inl" name="voice"><option value="48">Низкий голос (от C3)</option><option value="53" selected>Средний (от F3)</option><option value="57">Высокий (от A3)</option><option value="60">Сопрано (от C4)</option></select>
+<select class="inl" name="steps"><option>5</option><option selected>8</option><option>12</option></select>
+<select class="inl" name="tempo"><option value="80">Медленно</option><option value="100" selected>Средне</option><option value="126">Быстро</option></select>
+<button class="btn fill go" style="padding:10px 18px">▶ Начать распевку</button></div><p class="fb">Выберите упражнение и начните</p></div>
+
+<div class="trainer tool" id="tuner" style="border-color:rgba(231,163,184,.35)"><h3 style="color:var(--pk)">Тюнер: попадаете ли вы в ноту</h3><p class="sub">Спойте или сыграйте ноту: тюнер покажет её и насколько вы выше или ниже. Нужен доступ к микрофону, звук никуда не отправляется.</p>
+<button class="btn fill go" style="padding:10px 18px">🎤 Включить микрофон</button>
+<div class="tuner"><span class="note">—</span><div class="cents"><i></i></div></div><p class="fb">Микрофон выключен</p></div>
+
+<div class="trainer tool" style="border-color:rgba(222,107,95,.35)"><h3 id="mand" style="color:var(--rd)">Аккорды мандолины</h3><p class="sub">Строй G D A E. Выберите аккорд: на грифе видно, какой палец на каком ладу, а ниже — та же аппликатура табами. Нажмите ещё раз, чтобы услышать.</p>
+<div class="mchords" id="mchords"></div><p class="sub" style="margin:12px 0 0;font-size:13.5px">Цифра в кружке — номер лада, пустой кружок — открытая струна.</p><div class="mview"><div class="fret" id="mfret"></div><pre class="tab" id="mtab"></pre></div>
+<h3 style="margin-top:26px;font-size:18px">Упражнение: удары вниз и вверх</h3><p class="sub">↓ — удар вниз, ↑ — удар вверх. Играйте ровно под щелчок, сначала медленно.</p>
+<div class="row"><select class="inl" name="pat"><option value="d4">↓ ↓ ↓ ↓ — четверти</option><option value="du">↓ ↑ ↓ ↑ ↓ ↑ ↓ ↑ — восьмые</option><option value="mix">↓ ↓ ↑ ↑ ↓ ↑ — поп-бой</option></select><select class="inl" name="bpm"><option value="60">60 BPM</option><option value="80" selected>80 BPM</option><option value="100">100 BPM</option></select><button class="btn fill go" style="padding:10px 18px">▶ Играть</button></div>
+<div class="strum" id="strum"></div></div>
+</div></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="sec-head"><div><span class="eb">В курсах</span><h2>Больше тренажёров — внутри <em>курсов</em></h2></div><p>Здесь бесплатная разминка. Полные тренажёры по теории и слуху входят в курсы школы.</p></div><div class="grid3"><div class="card" style="--c:var(--yl)"><span class="lbl soonl">В курсе</span><h3>Диктанты</h3><p>Мелодические и ритмические диктанты с проверкой.</p></div><div class="card" style="--c:var(--t5)"><span class="lbl soonl">В курсе</span><h3>Угадай ноту</h3><p>Узнавание нот и нотных примеров на слух и на нотном стане.</p></div><div class="card" style="--c:var(--t2)"><span class="lbl soonl">В курсе</span><h3>Решатель задач по гармонии</h3><p>Проверка голосоведения в четырёхголосии.</p></div><div class="card" style="--c:var(--t1)"><span class="lbl soonl">В курсе</span><h3>Ритм-тренажёр</h3><p>Простучите ритм и сравните с образцом.</p></div><div class="card" style="--c:var(--rd)"><span class="lbl soonl">В курсе</span><h3>Мандолина: удары и тремоло</h3><p>Упражнения правой рукой с метрономом.</p></div><div class="card" style="--c:var(--pk)"><span class="lbl soonl">В курсе</span><h3>Голос: упражнения Александры</h3><p>Дыхание и распевки с голосом педагога.</p></div></div></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="band ctab"><div><span class="eb">Первый шаг</span><h2 style="margin-top:12px">Расскажите о своей <em>задаче</em></h2><p style="color:var(--mu);margin:14px 0 0;max-width:34em">Бесплатная консультация 25 минут в Zoom: разберём, где вы сейчас, и составим личный план. Без обязательств.</p></div>
+<div class="cta"><a class="btn fill" href="consultation.html">Записаться на консультацию</a></div></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <img class="flogo" src="img/logo-school.png" alt="KORSUN Music School" width="600" height="510" loading="lazy">
+    <q>Музыка — это осознанная система</q>
+    <div class="fsub"><p>Новые статьи, тренажёры и курсы школы — раз в пару недель на почту.</p><form class="sub" data-list="3" novalidate><input name="email" type="email" required placeholder="Ваш email" autocomplete="email" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn fill" type="submit">Подписаться</button><p class="sok" role="status">Готово! Проверьте почту.</p><p class="fine">Без спама. Отписаться можно в любом письме. <a href="legal.html#privacy">Конфиденциальность</a></p></form></div>
+    <nav><a href="directions.html" data-c="m2">Направления</a><a href="courses.html" data-c="m3">Курсы</a><a href="practicum.html" data-c="m4">Практикум</a><a href="blog.html" data-c="m5">Блог</a><a href="prices.html" data-c="m6">Цены</a><a href="teachers.html" data-c="m7">Преподаватели</a></nav>
+    <nav><a href="reviews.html" data-c="m9">Отзывы</a><a href="faq.html" data-c="m10">Вопросы</a><a href="materials.html" data-c="m11">Материалы</a><a href="consultation.html" data-c="m12">Консультация</a><a href="https://korsunmusic.com" target="_blank" rel="noopener">korsunmusic.com</a><a href="https://t.me/korsun_music_school" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3L2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.4 14.1l8.8-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg> Telegram</a><a href="https://www.instagram.com/korsun.music_school" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-3.3s0-2.1-.1-3.3c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.3-8.3a1.2 1.2 0 1 1-2.3 0 1.2 1.2 0 0 1 2.3 0z"/></svg> Instagram</a></nav>
+    <div class="legal"><a href="legal.html#offer" data-c="lg1">Договор оферты</a><a href="legal.html#terms" data-c="lg2">Правила использования</a><a href="legal.html#privacy" data-c="lg3">Политика конфиденциальности</a></div>
+    <div>© 2026 KORSUN Music School · <span data-c="ft">Онлайн · индивидуально</span></div>
+  </div>
+</footer>
+<div class="cookie" id="cookie"><p>Сайт использует аналитику, чтобы понимать, какие страницы полезны. <a href="legal.html#privacy" style="color:var(--gold)">Подробнее</a></p><button class="btn line" id="ck-no" style="padding:9px 14px">Нет</button><button class="btn fill" id="ck-yes" style="padding:9px 14px">Хорошо</button></div>
+<script>window.GA_ID='';</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

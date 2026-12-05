@@ -1,335 +1,53 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="img/logo-mark.png">
-<title>KORSUN Music School — индивидуальные уроки музыки онлайн</title>
-<meta name="description" content="Онлайн-школа Михаила Корсуна: продакшн в Logic Pro, оркестровка, теория музыки и сольфеджио, гармония, композиция, сведение, мандолина, подготовка к поступлению. Индивидуально, по вашему материалу.">
-<meta property="og:title" content="KORSUN Music School">
-<meta property="og:description" content="Индивидуальные уроки музыки онлайн: Logic Pro, оркестровка, теория, гармония, композиция, сведение, мандолина.">
-<meta property="og:image" content="img/hero.jpg">
+<title>KORSUN Music School — онлайн-школа музыки</title>
+<meta name="description" content="Онлайн-школа Михаила и Александры Корсун: Logic Pro X Production. Наставничество, вокал, композиция, теория, гармония, оркестровка, сведение, мандолина.">
+<meta property="og:title" content="KORSUN Music School — онлайн-школа музыки">
+<meta property="og:description" content="Онлайн-школа Михаила и Александры Корсун: Logic Pro X Production. Наставничество, вокал, композиция, теория, гармония, оркестровка, сведение, мандолина.">
+<meta property="og:image" content="https://korsunmusicschool.com/img/hero.jpg">
+<meta property="og:url" content="https://korsunmusicschool.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://korsunmusicschool.com/">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "KORSUN Music School", "url": "https://korsunmusicschool.com/", "logo": "https://korsunmusicschool.com/img/logo-school.png", "email": "hello@korsunmusicschool.com", "description": "Онлайн-школа музыки: Logic Pro X Production. Наставничество, вокальное наставничество, композиция, теория, гармония, оркестровка, сведение, мандолина.", "sameAs": ["https://www.instagram.com/korsun.music_school", "https://t.me/korsun_music_school", "https://korsunmusic.com"], "founder": {"@type": "Person", "name": "Михаил Корсун", "jobTitle": "Композитор, педагог", "url": "https://korsunmusic.com"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<style>
-/* Concept: the school as a Logic Pro session in a quiet, premium key.
-   Near-black UI, champagne accent, muted matte track colours with a soft glow, Apple-like type. */
-:root{
-  --bg:#0b0b0d; --win:#121215; --panel:#16161a; --panel-2:#1d1d22; --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
-  --fg:#f3f1ec; --text:#d8d6d1; --mu:#9d9b96; --mu-2:#6d6c69;
-  --gold:#dcbd82; --gold-2:#c29f5f;
-  --t1:#8fb1e0; --t2:#c2a4e2; --t3:#dbbd76; --t4:#94c7a3; --t5:#8ecacd; --t6:#d9a27a; --t7:#de93a7; --t8:#cf8b84; --t9:#9c9ba6;
-  --ink:#141210;
-  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,"Segoe UI",sans-serif;
-  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --wrap:1180px; --r:14px; color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.005em}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(11,11,13,.92)}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-@media (max-width:480px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(11,11,13,.8);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:22px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
-.brand img{height:26px;width:auto}
-.brand span{font-weight:700;font-size:15px;letter-spacing:.06em}
-.brand small{font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--mu);margin-left:2px}
-.nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
-.nav a{text-decoration:none;color:var(--mu);transition:color .2s}
-.nav a:hover{color:var(--fg)}
-.seg{display:flex;background:var(--panel);border:1px solid var(--line-2);border-radius:9px;padding:3px;gap:2px}
-.seg button{all:unset;cursor:pointer;font:600 12px var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:6px;color:var(--mu);white-space:nowrap}
-.seg button[aria-pressed="true"]{background:var(--panel-2);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line-2)}
-.seg button:focus-visible{outline:2px solid var(--gold)}
-.top .cta-s{display:inline-flex;padding:9px 16px;border-radius:9px;background:linear-gradient(180deg,#e2c891,var(--gold-2));color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
-@media (max-width:1000px){.nav{display:none}.top .seg{margin-left:auto}}
-@media (max-width:560px){.top .cta-s{display:none}.brand small{display:none}.top .wrap{gap:12px}}
-
-/* hero */
-.hero{position:relative;padding-block:56px 36px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(560px 400px at 86% 6%,rgba(134,163,201,.12),transparent 70%),
-  radial-gradient(460px 320px at 100% 80%,rgba(179,154,203,.10),transparent 70%),
-  radial-gradient(520px 360px at 6% 0%,rgba(209,180,124,.08),transparent 70%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
-.lcd{display:inline-flex;align-items:stretch;background:#08090b;border:1px solid var(--line-2);border-radius:11px;font-family:var(--mono);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
-.lcd div{padding:8px 15px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
-.lcd div:last-child{border-right:0}
-.lcd b{font-size:17px;font-weight:500;color:#dfe6f1;letter-spacing:.04em;line-height:1.2;font-variant-numeric:tabular-nums}
-.lcd small{font-size:9.5px;letter-spacing:.16em;color:var(--mu-2);text-transform:uppercase}
-.lcd .rec{flex-direction:row;align-items:center;gap:8px}
-.lcd .rec i{width:8px;height:8px;border-radius:50%;background:#d0605a;box-shadow:0 0 10px rgba(208,96,90,.8);animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.3}}
-@media (max-width:520px){.lcd .opt{display:none}}
-h1{font-weight:700;font-size:clamp(40px,6vw,80px);line-height:1.02;letter-spacing:-.04em;margin:26px 0 22px;text-wrap:balance}
-h1 em,h2 em{font-family:var(--serif);font-style:normal;font-weight:500;letter-spacing:-.01em;font-size:1.12em;line-height:.9;color:var(--gold);
-  background:linear-gradient(180deg,#ead6a8,#c39f5f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.lede{font-size:clamp(17px,1.55vw,20px);color:var(--mu);max-width:34em;margin:0 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;font-family:inherit}
-.btn.fill{background:linear-gradient(180deg,#e6cd97,var(--gold-2));color:var(--ink);box-shadow:0 8px 24px rgba(209,180,124,.18),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn.fill:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(209,180,124,.28),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn.line{border-color:var(--line-2);color:var(--fg);background:rgba(255,255,255,.02)}
-.btn.line:hover{border-color:rgba(209,180,124,.5)}
-.note{font-size:14px;color:var(--mu-2);margin-top:14px}
-
-.win{position:relative;background:var(--win);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
-.win .bar{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid var(--line);font:500 11.5px var(--mono);color:var(--mu-2)}
-.win .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.win .bar i+i{background:#febc2e}.win .bar i+i+i{background:#28c840}
-.win .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.win .shot{position:relative}
-.win img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;filter:saturate(1.05)}
-.win .cred{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 14px;border-top:1px solid var(--line);background:linear-gradient(180deg,#141418,#101013)}
-.win .cred span{display:flex;align-items:baseline;gap:7px;font-size:12.5px;color:var(--text);white-space:nowrap}
-.win .cred em{font-style:normal}
-.win .cred b{font:600 15px var(--mono);color:var(--gold);letter-spacing:-.02em}
-.win .cred span.edu{white-space:normal}
-.win .cred span.edu::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);align-self:center}
-.win .meter{position:absolute;right:12px;bottom:12px;display:flex;gap:3px;align-items:flex-end;height:46px;padding:8px;background:rgba(8,9,11,.7);border-radius:9px;backdrop-filter:blur(6px)}
-.win .meter i{width:5px;border-radius:2px;background:linear-gradient(0deg,#8fb39b 0%,#8fb39b 62%,#c9b27a 82%,#c98f9e 100%);animation:lv 1.1s ease-in-out infinite alternate}
-.win .meter i:nth-child(2){animation-delay:.2s}.win .meter i:nth-child(3){animation-delay:.45s}.win .meter i:nth-child(4){animation-delay:.1s}
-@keyframes lv{from{height:22%}to{height:100%}}
-@media (prefers-reduced-motion:reduce){.win .meter i,.lcd .rec i,.ph{animation:none!important}}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}.win{max-width:440px}}
-
-/* arrangement */
-.arr{grid-column:1/-1;margin-top:46px;background:var(--win);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.arr .tb{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font:500 11px var(--mono);color:var(--mu-2);letter-spacing:.06em}
-.arr .tb b{color:var(--mu);font-weight:500}
-.arr .tb span:last-child{margin-left:auto}
-.arr .grid{display:grid;grid-template-columns:150px 1fr}
-.arr .heads{border-right:1px solid var(--line);background:rgba(255,255,255,.015)}
-.arr .heads .rh{height:24px;border-bottom:1px solid var(--line)}
-.th{height:36px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font:500 12px var(--f);color:var(--text)}
-.th:last-child,.lane:last-child{border-bottom:0}
-.th i{width:4px;height:18px;border-radius:2px;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
-.th em{font-style:normal;margin-left:auto;display:flex;gap:3px}
-.th em u{text-decoration:none;font:700 9px var(--mono);width:16px;height:14px;border-radius:3px;display:grid;place-items:center;background:var(--panel-2);color:var(--mu-2)}
-.arr .tl{position:relative;overflow:hidden}
-.ruler{display:grid;grid-template-columns:repeat(16,1fr);height:24px;border-bottom:1px solid var(--line);font:500 10px var(--mono);color:var(--mu-2)}
-.ruler span{border-left:1px solid var(--line);padding-left:5px;line-height:24px}
-.lane{position:relative;height:36px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 calc(6.25% - 1px),rgba(255,255,255,.03) calc(6.25% - 1px) 6.25%)}
-.rg{position:absolute;top:5px;bottom:5px;border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 14%,transparent));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
-.rg::after{content:"";position:absolute;inset:9px 6px 5px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,transparent) 0 2px,transparent 2px 7px);opacity:.35;-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
-.rg.mid::after{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 75%,transparent) 0 10px,transparent 10px 18px);inset:12px 6px 10px;opacity:.5;-webkit-mask:none;mask:none}
-.rg b{position:absolute;left:7px;top:1px;font:600 9.5px var(--mono);color:color-mix(in srgb,var(--c) 85%,white);white-space:nowrap;z-index:1}
-.ph{position:absolute;top:0;bottom:0;width:1.5px;background:#f3f1ec;box-shadow:0 0 12px rgba(255,255,255,.6);left:0;animation:play 20s linear infinite;z-index:2}
-@keyframes play{from{left:0}to{left:100%}}
-@media (max-width:700px){.arr .tb span:last-child{display:none}.arr .grid{grid-template-columns:96px 1fr}.th{font-size:11px;padding:0 7px}.th em{display:none}.rg b{display:none}.lane:nth-child(n+8),.th:nth-child(n+8){display:none}}
-
-/* sections */
-section{padding-block:96px;position:relative}
-@media (max-width:640px){section{padding-block:68px}}
-.eb{font:600 11.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
-.eb::before{content:"";width:18px;height:1px;background:currentColor}
-h2{font-weight:700;font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spacing:-.035em;margin:12px 0 0;text-wrap:balance}
-h3{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:0 0 8px;line-height:1.3}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.sec-head p{max-width:32em;color:var(--mu);margin:0}
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
-
-/* who */
-.who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,var(--c),transparent);box-shadow:0 0 14px var(--c)}
-.card .ix{font:600 11px var(--mono);letter-spacing:.14em;color:var(--c);margin-bottom:14px;display:block}
-.card p{margin:0;color:var(--mu);font-size:15px}
-.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.card .tags span{font:500 11.5px var(--mono);padding:4px 8px;border-radius:6px;border:1px solid var(--line-2);color:var(--text)}
-@media (max-width:1060px){.who{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.who{grid-template-columns:1fr}}
-
-/* subjects */
-.mixer{background:var(--win);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.mixer .hd{display:flex;justify-content:space-between;padding:11px 18px;border-bottom:1px solid var(--line);font:500 11px var(--mono);color:var(--mu-2);letter-spacing:.08em}
-.trk{border-bottom:1px solid var(--line);position:relative}
-.trk:last-child{border-bottom:0}
-.trk>button{all:unset;cursor:pointer;display:grid;grid-template-columns:46px 1fr auto;gap:18px;align-items:center;width:100%;padding:18px 18px;box-sizing:border-box}
-.trk>button:hover .nm>span{color:#fff}
-.trk>button:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
-.trk .num{font:600 12px var(--mono);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:8px;height:32px;display:grid;place-items:center;box-shadow:0 0 16px color-mix(in srgb,var(--c) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.06)}
-.trk .nm{font-weight:600;font-size:clamp(17px,1.7vw,20px);line-height:1.3;letter-spacing:-.015em}
-.trk .nm small{display:block;font-weight:400;font-size:14px;color:var(--mu);margin-top:3px;letter-spacing:0}
-.trk .ms{display:flex;gap:6px;align-items:center}
-.trk .ms i{font:600 10px var(--mono);font-style:normal;width:22px;height:20px;border-radius:5px;display:grid;place-items:center;background:var(--panel-2);color:var(--mu-2)}
-.trk .ms .pl{width:28px;height:28px;border-radius:50%;background:transparent;border:1px solid var(--line-2);color:var(--fg);font-size:15px;transition:transform .25s,border-color .25s,color .25s}
-.trk.open .ms .pl{transform:rotate(45deg);border-color:var(--c);color:var(--c)}
-.trk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c);opacity:0;transition:opacity .25s;box-shadow:0 0 12px var(--c)}
-.trk.open::before{opacity:1}
-.trk .bd{display:none;padding:0 18px 26px 82px}
-.trk.open .bd{display:block}
-.trk.open{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 6%,transparent),transparent 55%)}
-.bd .q{font-family:var(--serif);font-weight:600;font-size:clamp(21px,2vw,25px);line-height:1.25;margin:0 0 12px;color:var(--fg);letter-spacing:0}
-.bd p{margin:0 0 12px;color:var(--text);max-width:46em}
-.bd ul{margin:6px 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 26px;max-width:54em}
-.bd li{position:relative;padding-left:18px;color:var(--text);font-size:15.5px}
-.bd li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.bd .lk{font-weight:600;color:var(--c);text-decoration:none;font-size:15px}
-.bd .lk:hover{text-decoration:underline}
-.bd .ph2{float:right;width:min(320px,40%);margin:0 0 14px 24px;border-radius:12px;border:1px solid var(--line)}
-@media (max-width:700px){.trk .bd{padding:0 16px 22px}.bd ul{grid-template-columns:1fr}.bd .ph2{float:none;width:100%;margin:0 0 14px}.trk>button{grid-template-columns:38px 1fr auto;gap:12px;padding:16px}.trk .ms i:not(.pl){display:none}}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.step{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;position:relative}
-.step .k{font:600 11px var(--mono);letter-spacing:.14em;color:var(--c);display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.step .k::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.step p{margin:0;color:var(--mu);font-size:15px}
-.step ul{margin:10px 0 0;padding:0 0 0 18px;color:var(--mu);font-size:14.5px}
-.step li{margin:3px 0}
-@media (max-width:1060px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.steps{grid-template-columns:1fr}}
-
-/* pricing */
-.cur{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.cur p{margin:0;color:var(--mu);font-size:14.5px}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.plan{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column}
-.plan::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);box-shadow:0 0 16px var(--c)}
-.plan .k{font:600 11px var(--mono);letter-spacing:.16em;color:var(--c);text-transform:uppercase}
-.plan h3{margin:8px 0 2px;font-size:21px}
-.plan .sub{color:var(--mu-2);font-size:13.5px}
-.price{margin:18px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.price b{font-size:38px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.price s{color:var(--mu-2);font-size:16px}
-.per{color:var(--mu);font-size:14px;min-height:1.6em}
-.plan ul{list-style:none;margin:18px 0 22px;padding:0;display:flex;flex-direction:column;gap:8px}
-.plan li{position:relative;padding-left:20px;font-size:15px;color:var(--text)}
-.plan li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:5px;border-left:1.5px solid var(--c);border-bottom:1.5px solid var(--c);transform:rotate(-45deg)}
-.plan .btn{margin-top:auto}
-.plan.pop{border-color:rgba(209,180,124,.4);background:linear-gradient(180deg,rgba(209,180,124,.09),rgba(255,255,255,.01) 45%);box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 0 1px rgba(209,180,124,.08)}
-.badge{position:absolute;top:16px;right:16px;font:600 10px var(--mono);letter-spacing:.12em;padding:4px 8px;border-radius:6px;color:var(--gold);border:1px solid rgba(209,180,124,.45);background:rgba(209,180,124,.08)}
-.pay{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mu);font-size:14.5px}
-.pay span{font:500 12px var(--mono);padding:6px 10px;border-radius:7px;border:1px solid var(--line-2);color:var(--text)}
-.terms-note{margin-top:14px;color:var(--mu-2);font-size:13.5px}
-.terms-note a{color:var(--mu)}
-@media (max-width:1060px){.plans{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.plans{grid-template-columns:1fr}}
-
-/* reviews */
-.revs{columns:3;column-gap:14px}
-.rev{break-inside:avoid;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:0 0 14px}
-.rev .who2{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.rev .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);flex:none}
-.rev .who2 b{display:block;font-size:15.5px;line-height:1.2;font-weight:600}
-.rev .who2 small{color:var(--mu-2);font-size:12.5px;font-family:var(--mono)}
-.rev p{margin:0 0 8px;color:var(--text);font-size:15.5px}
-.rev p:last-child{margin-bottom:0}
-.stars{color:var(--gold);letter-spacing:2px;font-size:12px;margin-left:auto}
-.rating{display:flex;align-items:baseline;gap:12px}
-.rating b{font-size:44px;font-weight:600;letter-spacing:-.03em}
-.rating span{color:var(--mu);font-size:14.5px;max-width:20em}
-@media (max-width:980px){.revs{columns:2}}
-@media (max-width:640px){.revs{columns:1}}
-
-/* about */
-.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
-.about .pic{border-radius:16px;overflow:hidden;border:1px solid var(--line-2);aspect-ratio:4/5;position:sticky;top:90px}
-.about .pic img{width:100%;height:100%;object-fit:cover;object-position:62% 35%}
-.about p{color:var(--text);margin:0 0 14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.stat{border-top:1px solid var(--line-2);padding-top:14px;position:relative}
-.stat::before{content:"";position:absolute;left:0;top:-1px;width:28px;height:1px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat span{color:var(--mu);font-size:13.5px;line-height:1.35;display:block}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
-.gal figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4}
-.gal figure.w2{grid-column:span 2;aspect-ratio:auto}
-.gal img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
-@media (max-width:900px){.about{grid-template-columns:1fr}.about .pic{position:static;max-width:420px}.stats{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:1fr 1fr}.gal figure.w2{grid-column:span 2;aspect-ratio:16/10}}
-
-/* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-form{background:var(--win);border:1px solid var(--line-2);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-label{display:flex;flex-direction:column;gap:6px;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-input,select,textarea{font:400 16px var(--f);color:var(--fg);background:var(--panel);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;width:100%;letter-spacing:0;text-transform:none;-webkit-appearance:none;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(209,180,124,.7);box-shadow:0 0 0 3px rgba(209,180,124,.12)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.direct{display:flex;flex-direction:column;gap:10px;margin-top:26px}
-.direct a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));border:1px solid var(--line);text-decoration:none;transition:border-color .2s}
-.direct a:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
-.direct i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);font-style:normal;flex:none}
-.direct i svg{width:18px;height:18px}
-.direct b{display:block;font-size:15.5px;font-weight:600}
-.direct small{color:var(--mu);font-size:13.5px}
-.ok,.err{display:none;padding:14px 16px;border-radius:10px;font-size:15px}
-.ok{background:rgba(143,179,155,.1);border:1px solid rgba(143,179,155,.45)}
-.err{background:rgba(201,143,158,.1);border:1px solid rgba(201,143,158,.45)}
-.fine{margin:0;color:var(--mu-2);font-size:13px}
-.fine a{color:var(--mu)}
-@media (max-width:900px){.contact{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--line);padding-block:52px calc(40px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mu-2);font-size:14px}
-footer .flogo{width:150px;margin:0 auto 18px;opacity:.92}
-footer q{display:block;font-family:var(--serif);font-weight:500;font-size:26px;color:var(--mu);margin:0 0 20px;quotes:none}
-footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
-footer nav a{color:var(--mu);text-decoration:none}
-footer nav a:hover{color:var(--fg)}
-footer .legal{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0}
-footer .legal a{color:var(--mu-2);font-size:13px}
-</style>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/extra.css">
 </head>
-<body>
+<body class="">
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="KORSUN Music School"><img src="img/logo-mark.png" alt="" width="383" height="269"><span>KORSUN</span><small>MUSIC SCHOOL</small></a>
-    <nav class="nav">
-      <a href="#subjects" data-i="n1">Направления</a>
-      <a href="#how" data-i="n6">Как начать</a>
-      <a href="#prices" data-i="n2">Цены</a>
-      <a href="#reviews" data-i="n3">Отзывы</a>
-      <a href="#about" data-i="n4">Обо мне</a>
-    </nav>
-    <div class="seg" role="group" aria-label="Language"><button id="l-ru" data-l="ru" aria-pressed="true">RU</button><button id="l-uk" data-l="uk" aria-pressed="false">UA</button><button id="l-en" data-l="en" aria-pressed="false">EN</button></div>
-    <a class="cta-s" href="#contact" data-i="n5">Записаться</a>
+    <a class="brand" href="index.html" aria-label="KORSUN Music School"><img src="img/logo-mark.png" alt="" width="383" height="269"><span>KORSUN</span><small>MUSIC SCHOOL</small></a>
+    <nav class="nav"><a href="directions.html" data-c="m2">Направления</a><a href="courses.html" data-c="m3">Курсы</a><a href="practicum.html" data-c="m4">Практикум</a><a href="blog.html" data-c="m5">Блог</a><a href="prices.html" data-c="m6">Цены</a><a href="teachers.html" data-c="m7">Преподаватели</a></nav>
+    <a class="cta-s" href="consultation.html" data-c="cta">Записаться</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <div class="lcd" aria-hidden="true">
-        <div class="rec"><i></i><b>REC</b></div>
-        <div><small>Bar</small><b id="bar">001 . 1</b></div>
-        <div class="opt"><small>Tempo</small><b>96</b></div>
-        <div class="opt"><small>Key</small><b>D min</b></div>
-        <div><small>Online</small><b>1 : 1</b></div>
-      </div>
-      <h1 data-ih="h1">Музыка, которая <em>звучит</em> профессионально</h1>
-      <p class="lede" data-i="lede">Индивидуальные онлайн-уроки: продакшн в Logic Pro, оркестровка, теория музыки и гармония, композиция, сведение и мастеринг, мандолина. С нуля или с вашим материалом — с первого занятия.</p>
-      <div class="cta">
-        <a class="btn fill" href="#contact" data-i="cta1">Записаться на консультацию</a>
-        <a class="btn line" href="#subjects" data-i="cta2">Направления</a>
-      </div>
-      <p class="note" data-i="note">Бесплатная консультация 20–30 минут: разберём вашу ситуацию и составим личный план.</p>
-    </div>
-    <figure class="win" style="margin:0">
-      <div class="bar"><i></i><i></i><i></i><span>KORSUN — Lesson 01.logicx</span></div>
-      <div class="shot">
-        <img src="img/hero.jpg" alt="Михаил Корсун на берегу моря" data-alt="alt1" width="864" height="1080" fetchpriority="high">
-        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="cred">
-        <span><b>26</b><em data-i="cr1">лет в музыке</em></span>
-        <span><b>300+</b><em data-i="cr2">концертов</em></span>
-        <span class="edu" data-i="cr3">Высшее музыкальное образование</span>
-      </div>
-    </figure>
-    <div class="arr" aria-hidden="true">
+<nav class="mnav"><div class="wrap"><a href="directions.html" data-c="m2">Направления</a><a href="courses.html" data-c="m3">Курсы</a><a href="practicum.html" data-c="m4">Практикум</a><a href="blog.html" data-c="m5">Блог</a><a href="prices.html" data-c="m6">Цены</a><a href="teachers.html" data-c="m7">Преподаватели</a><a href="reviews.html" data-c="m9">Отзывы</a><a href="faq.html" data-c="m10">Вопросы</a><a href="materials.html" data-c="m11">Материалы</a><a href="consultation.html" data-c="m12">Консультация</a><a class="btn fill" href="consultation.html" data-c="cta">Записаться</a></div></nav>
+<main>
+<section class="hero hero2"><div class="wrap">
+<div class="htext">
+<div class="lcd" aria-hidden="true"><div class="rec"><i></i><b>REC</b></div><div><small>Bar</small><b id="bar">001 . 1</b></div><div class="opt"><small>Tempo</small><b>96</b></div><div class="opt"><small>Key</small><b>D min</b></div><div><small>Online</small><b>1 : 1</b></div></div>
+<h1>Музыка и голос, которые звучат профессионально</h1>
+<p class="lede">Онлайн-школа Михаила и Александры Корсун. Продакшн в Logic Pro, композиция, теория и гармония, оркестровка, сведение, мандолина и вокал. Индивидуально, по вашему материалу, из любой страны.</p>
+<div class="cta"><a class="btn fill" href="consultation.html">Записаться на консультацию</a><a class="btn line" href="directions.html">Направления</a></div>
+<p class="note">Первая встреча бесплатно: консультация 25 минут или диагностика голоса.</p>
+</div>
+<div class="duo">
+<a class="who" href="teachers.html#mike" style="--c:var(--gold)"><img src="img/hero.jpg" alt="Михаил Корсун" width="960" height="1200" fetchpriority="high" style="object-position:50% 25%"><span><b>Михаил Корсун</b><em>Композитор, продюсер, мандолинист</em><small><b data-count="26">26</b> лет в музыке · <b data-count="300">300</b>+ концертов</small></span></a>
+<a class="who" href="teachers.html#sasha" style="--c:var(--pk)"><img src="img/sasha-hero.jpg" alt="Александра Корсун" width="1000" height="1250" style="object-position:50% 20%"><span><b>Александра Корсун</b><em>Исполнитель, педагог по вокалу</em><small><b data-count="20">20</b> лет на сцене · <b data-count="2500">2500</b>+ выступлений</small></span></a>
+</div>
+<div class="arr" aria-hidden="true">
       <div class="tb"><span>● ● ●</span><b>Tracks</b><span>KORSUN Music School — Arrangement</span></div>
       <div class="grid">
         <div class="heads">
@@ -359,346 +77,53 @@ footer .legal a{color:var(--mu-2);font-size:13px}
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="who">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eb" data-i="w_eb">Для кого</span><h2 data-i="w_h">Эти уроки для вас, если</h2></div></div>
-    <div class="who">
-      <div class="card" style="--c:var(--t3)"><span class="ix">01</span><h3 data-i="w1h">Вы начинаете с нуля</h3><p data-i="w1">Нет музыкального образования, но хочется понимать музыку и писать свою. Начнём с базы: теория, слух, ритм, первые треки.</p><div class="tags"><span data-i="w1t1">теория</span><span data-i="w1t2">сольфеджио</span><span data-i="w1t3">первый трек</span></div></div>
-      <div class="card" style="--c:var(--t1)"><span class="ix">02</span><h3 data-i="w2h">Вы пишете музыку в DAW</h3><p data-i="w2">Работаете в Logic Pro или другой программе и слышите, что что-то не так, но не понимаете почему. Дадим системе звук и логику.</p><div class="tags"><span>Logic Pro</span><span data-i="w2t2">сведение</span><span data-i="w2t3">гармония</span></div></div>
-      <div class="card" style="--c:var(--t2)"><span class="ix">03</span><h3 data-i="w3h">У вас есть база, нужна система</h3><p data-i="w3">Музыкальное образование есть, а хочется писать для кино, игр и медиа или поступать дальше. Альтернатива консерватории с личным наставником.</p><div class="tags"><span data-i="w3t1">оркестровка</span><span data-i="w3t2">композиция</span><span data-i="w3t3">поступление</span></div></div>
-      <div class="card" style="--c:var(--t6)"><span class="ix">04</span><h3 data-i="w4h">Вы играете на мандолине или хотите начать</h3><p data-i="w4">С нуля или после домры, скрипки, гитары. Техника, тремоло, репертуар от барокко до современной музыки.</p><div class="tags"><span data-i="w4t1">мандолина</span><span data-i="w4t2">техника</span><span data-i="w4t3">репертуар</span></div></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="subjects">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eb" data-i="s_eb">Направления</span><h2 data-ih="s_h">Чему я <em>учу</em></h2></div><p data-i="s_p">Каждое направление можно брать отдельно или собрать в личную программу. Нажмите на дорожку, чтобы открыть подробности.</p></div>
-    <div class="mixer">
-      <div class="hd"><span>TRACKS · 09</span><span>KORSUN MUSIC SCHOOL</span></div>
-
-      <div class="trk open" style="--c:var(--t1)"><button aria-expanded="true"><span class="num">01</span><span class="nm"><span data-i="t2">Саунд-продакшн в Logic Pro</span><small data-i="t2s">Или в любой другой DAW: от идеи до готового трека</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t2q">От первой идеи до трека, который не стыдно отправить</p>
-          <p data-i="t2p1">Logic Pro — мой основной рабочий инструмент: в нём я пишу трейлерную музыку, саундтреки и альбомы. Научу работать в нём быстро и осознанно, а если вы работаете в другой программе, разберём ту же логику в вашей DAW.</p>
-          <p data-i="t2p2">На занятиях:</p>
-          <ul><li data-i="t2a">Интерфейс, шаблоны и быстрые клавиши</li><li data-i="t2b">MIDI, виртуальные инструменты и библиотеки</li><li data-i="t2c">Аранжировка и структура трека</li><li data-i="t2d">Запись живых инструментов и вокала</li><li data-i="t2e">Саунд-дизайн и работа с сэмплами</li><li data-i="t2f">Свои пресеты и шаблоны под вашу задачу</li></ul>
-          <a class="lk" href="#contact" data-c="Logic Pro" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t6)"><button aria-expanded="false"><span class="num">02</span><span class="nm"><span data-i="t5">Оркестровка и аранжировка</span><small data-i="t5s">Живой оркестр в DAW, кино и трейлеры</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t5q">Почему одни оркестровые треки звучат живо, а другие плоско</p>
-          <p data-i="t5p1">Оркестровка — это не подбор инструментов. Это решение о том, кто говорит и кто молчит в каждом такте. Тембр несёт смысл: низкие струнные — неизбежность, гобой — одиночество, медные — сила, которую нельзя остановить.</p>
-          <p data-i="t5p2">На занятиях:</p>
-          <ul><li data-i="t5a">Функции четырёх групп оркестра</li><li data-i="t5b">Напряжение без громкости</li><li data-i="t5c">Почему оркестр звучит плоско и как это исправить</li><li data-i="t5d">Живые инструменты и электроника</li><li data-i="t5e">Струнные, медные и деревянные в Logic</li><li data-i="t5f">Трейлерная музыка: стандарты индустрии</li></ul>
-          <a class="lk" href="#contact" data-c="Оркестровка" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t3)"><button aria-expanded="false"><span class="num">03</span><span class="nm"><span data-i="t7">Теория музыки и сольфеджио</span><small data-i="t7s">Академическая база, которую можно применить сразу</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t7q">Теория, которую можно применить сразу, а не через год</p>
-          <p data-i="t7p1">Теория музыки — это не скучный предмет для экзаменов, а карта того, что происходит, когда вы работаете со звуком. Двигаете ноту в пианоролле — работаете с одним из четырёх свойств звука. Меняете EQ — меняете тембр через физику обертонов.</p>
-          <p data-i="t7p2">На занятиях:</p>
-          <ul><li data-i="t7a">Нотная грамота и теория через пианоролл</li><li data-i="t7b">Интервалы и их физическая природа</li><li data-i="t7c">Лад и тональность как система тяготений</li><li data-i="t7d">Ритм, метр и темп</li><li data-i="t7e">Слух и сольфеджио</li><li data-i="t7f">Психоакустика: как мозг слышит звук</li></ul>
-          <a class="lk" href="#contact" data-c="Теория музыки" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t4)"><button aria-expanded="false"><span class="num">04</span><span class="nm"><span data-i="t6">Гармония</span><small data-i="t6s">Как перестать угадывать аккорды</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t6q">Почему одни аккорды работают — и как перестать угадывать</p>
-          <p data-i="t6p1">Гармония — это не набор правил, а описание того, как слух воспринимает движение. T → S → D → T: дом, уход, напряжение и возврат. Каждый раз, когда фраза заканчивается ощущением «вот теперь точно домой», работает доминанта.</p>
-          <p data-i="t6p2">На занятиях:</p>
-          <ul><li data-i="t6a">Функциональная логика аккордов</li><li data-i="t6b">Почему одни прогрессии работают, а другие нет</li><li data-i="t6c">Модальный обмен и заимствование</li><li data-i="t6d">Отклонения и модуляции</li><li data-i="t6e">Как гармония создаёт эмоцию</li><li data-i="t6f">Гармонизация ваших мелодий</li></ul>
-          <a class="lk" href="#contact" data-c="Гармония" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t2)"><button aria-expanded="false"><span class="num">05</span><span class="nm"><span data-i="t4">Композиция и мелодика</span><small data-i="t4s">Темы, которые запоминаются</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t4q">Почему одни мелодии остаются навсегда, а другие забываются сразу</p>
-          <p data-i="t4p1">Многие думают, что мелодия — это вдохновение. На самом деле это система. Мозг запоминает не красоту, а отклонение от ожидания: один неожиданный звук в нужном месте делает тему незабываемой.</p>
-          <p data-i="t4p2">На занятиях:</p>
-          <ul><li data-i="t4a">Как строится мелодический контур</li><li data-i="t4b">Где ставить кульминацию и почему</li><li data-i="t4c">Как один звук меняет ощущение темы</li><li data-i="t4d">Темы для кино и медиа</li><li data-i="t4e">Музыкальная память слушателя</li><li data-i="t4f">Разбор вашего материала</li></ul>
-          <a class="lk" href="#contact" data-c="Композиция" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t5)"><button aria-expanded="false"><span class="num">06</span><span class="nm"><span data-i="t3">Сведение и мастеринг</span><small data-i="t3s">Почему трек звучит мутно и как это исправить</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t3q">Почему трек звучит мутно — и это не проблема умений</p>
-          <p data-i="t3p1">Большинство проблем в миксе — это не вопрос вкуса, это физика. Громкий звук в одной частотной зоне прячет тихие звуки в той же зоне. Это называется маскировкой, и именно из-за неё треки звучат мутно и плоско.</p>
-          <p data-i="t3p2">На занятиях:</p>
-          <ul><li data-i="t3a">Физика звука за каждым решением</li><li data-i="t3b">EQ как инструмент расчистки, а не украшения</li><li data-i="t3c">Компрессия: что она делает на самом деле</li><li data-i="t3d">Психоакустика: тихий и громкий микс</li><li data-i="t3e">Пространство и глубина</li><li data-i="t3f">Сведение оркестровой музыки и мастеринг</li></ul>
-          <a class="lk" href="#contact" data-c="Сведение и мастеринг" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t3)"><button aria-expanded="false"><span class="num">07</span><span class="nm"><span data-i="t1">Мандолина</span><small data-i="t1s">Новичкам и тем, кто переходит с домры, скрипки, гитары</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd"><img class="ph2" src="img/mandolin.jpg" alt="Михаил Корсун играет на мандолине" data-alt="alt2" loading="lazy" width="1400" height="933">
-          <p class="q" data-i="t1q">Мандолина — мой голос. Покажу, на что она способна</p>
-          <p data-i="t1p1">Больше двадцати лет я играю на мандолине и домре: учился в классе народных инструментов, был солистом оркестров и выпустил альбом, записанный целиком на мандолине. Мандолина звучит в академической музыке, в современных жанрах, в кино и рекламе, и я хочу, чтобы она звучала у вас.</p>
-          <p data-i="t1p2">На занятиях:</p>
-          <ul><li data-i="t1a">Посадка, постановка правой руки и медиатора</li><li data-i="t1b">Тремоло, техника и чистая интонация</li><li data-i="t1c">Переход с домры, скрипки или гитары</li><li data-i="t1d">Репертуар: барокко, классика, концерты Вивальди</li><li data-i="t1e">Подготовка к конкурсам и поступлению</li><li data-i="t1f">Ансамблевая игра и запись своих партий</li></ul>
-          <a class="lk" href="#contact" data-c="Мандолина" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t8)"><button aria-expanded="false"><span class="num">08</span><span class="nm"><span data-i="t8">Подготовка к поступлению и экзаменам</span><small data-i="t8s">Музыкальные вузы, колледжи, звукорежиссура</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t8q">Спокойно и по плану к экзамену</p>
-          <p data-i="t8p1">Готовлю к поступлению на исполнительские специальности, композицию и звукорежиссуру: от программы на инструменте до слухового анализа фонограмм и творческого проекта.</p>
-          <p data-i="t8p2">На занятиях:</p>
-          <ul><li data-i="t8a">Программа и репертуар для поступления</li><li data-i="t8b">Теория, гармония и сольфеджио к экзамену</li><li data-i="t8c">Слуховой анализ фонограмм</li><li data-i="t8d">Сведение и творческий проект</li><li data-i="t8e">Экспресс-подготовка перед экзаменом</li><li data-i="t8f">Конкурсы и прослушивания</li></ul>
-          <a class="lk" href="#contact" data-c="Подготовка к поступлению" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-
-      <div class="trk" style="--c:var(--t9)"><button aria-expanded="false"><span class="num">09</span><span class="nm"><span data-i="t9">Менеджмент музыканта</span><small data-i="t9s">Как сделать из музыки профессию</small></span><span class="ms"><i>M</i><i>S</i><i class="pl">+</i></span></button>
-        <div class="bd">
-          <p class="q" data-i="t9q">Как строить профессию, а не просто заниматься музыкой</p>
-          <p data-i="t9p1">Многие музыканты умеют писать музыку, но не умеют превратить это в профессию. Разница между «я занимаюсь музыкой» и «у меня есть музыкальная профессия» — не в таланте, а в системе.</p>
-          <p data-i="t9p2">На занятиях:</p>
-          <ul><li data-i="t9a">Позиционирование профессионала</li><li data-i="t9b">Ученики и клиенты через контент</li><li data-i="t9c">Доход из нескольких источников</li><li data-i="t9d">Работа с музыкальными библиотеками и лейблами</li><li data-i="t9e">Архив материалов, который работает на вас</li><li data-i="t9f">Как не выгорать и держать темп</li></ul>
-          <a class="lk" href="#contact" data-c="Менеджмент музыканта" data-i="go">Записаться на урок по этой теме →</a>
-        </div></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="how">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eb" data-i="h_eb">Как начать</span><h2 data-i="h_h">От заявки до первого урока</h2></div><p data-i="h_p">Без давления и обязательств: сначала разбираемся, что вам нужно, и только потом предлагаю формат.</p></div>
-    <div class="steps">
-      <div class="step" style="--c:var(--t3)"><div class="k" data-i="st1k">ШАГ 1 · ЗАЯВКА</div><h3 data-i="st1h">Вы пишете мне</h3><p data-i="st1">Через форму, почту или Instagram. Пара слов о себе и о цели. Отвечаю в тот же день и предлагаю время консультации.</p></div>
-      <div class="step" style="--c:var(--t1)"><div class="k" data-i="st2k">ШАГ 2 · КОНСУЛЬТАЦИЯ</div><h3 data-i="st2h">20–30 минут бесплатно</h3><p data-i="st2">Встречаемся в Zoom. Знакомимся и смотрим, где вы сейчас:</p><ul><li data-i="st2a">ваш опыт и цель</li><li data-i="st2b">ваш трек, игра или задание</li><li data-i="st2c">что мешает двигаться дальше</li></ul></div>
-      <div class="step" style="--c:var(--t2)"><div class="k" data-i="st3k">ШАГ 3 · ЛИЧНЫЙ ПЛАН</div><h3 data-i="st3h">Программа под вашу цель</h3><p data-i="st3">После консультации присылаю план: с чего начинаем, какие направления, сколько занятий в неделю и какой формат подойдёт лучше.</p></div>
-      <div class="step" style="--c:var(--t4)"><div class="k" data-i="st4k">ШАГ 4 · ЗАНЯТИЯ</div><h3 data-i="st4h">Работаем по плану</h3><p data-i="st4">Индивидуальные уроки по 60 минут. После каждого:</p><ul><li data-i="st4a">запись занятия</li><li data-i="st4b">домашнее задание и разбор</li><li data-i="st4c">связь между уроками</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="prices">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eb" data-i="p_eb">Форматы и цены</span><h2 data-i="p_h">Онлайн, индивидуально, по вашему материалу</h2></div></div>
-    <div class="cur">
-      <div class="seg" role="group" aria-label="Currency" id="cur"><button data-cur="usd" aria-pressed="true">$ USD</button><button data-cur="eur" aria-pressed="false">€ EUR</button><button data-cur="uah" aria-pressed="false">₴ UAH</button><button data-cur="rub" aria-pressed="false">₽ RUB</button></div>
-      <p data-i="p_note">Занятие длится 60 минут. Работаю с учениками из любой точки мира.</p>
-    </div>
-    <div class="plans">
-      <div class="plan" style="--c:var(--t1)"><div class="k" data-i="pl1k">Старт</div><h3 data-i="pl1h">Разовое занятие</h3><div class="sub" data-i="pl1s">60 минут</div>
-        <div class="price"><b data-p="single"></b></div><div class="per" data-i="pl1per">Попробовать формат или решить одну задачу</div>
-        <ul><li data-i="pl1a">Разбор вашей задачи</li><li data-i="pl1b">Работа с вашим материалом</li><li data-i="pl1c">Конкретный план после урока</li><li data-i="pl1d">Запись занятия</li></ul>
-        <a class="btn line" href="#contact" data-plan="Разовое занятие" data-i="pl_btn1">Записаться</a></div>
-      <div class="plan pop" style="--c:var(--gold)"><span class="badge" data-i="pop">ПОПУЛЯРНЫЙ</span><div class="k" data-i="pl2k">Продвинутый</div><h3 data-i="pl2h">Пакет 4 занятия</h3><div class="sub" data-i="pl2s">1–2 раза в неделю</div>
-        <div class="price"><b data-p="p4"></b><s data-p="p4o"></s></div><div class="per" data-p="p4per"></div>
-        <ul><li data-i="pl2a">Всё из «Старта»</li><li data-i="pl2b">Домашние задания и их разбор</li><li data-i="pl2c">Доступ к базе знаний школы</li><li data-i="pl2d">Обратная связь между уроками</li></ul>
-        <a class="btn fill" href="#contact" data-plan="Пакет 4 занятия" data-i="pl_btn2">Выбрать пакет</a></div>
-      <div class="plan" style="--c:var(--t6)"><div class="k" data-i="pl3k">Элит</div><h3 data-i="pl3h">Пакет 8 занятий</h3><div class="sub" data-i="pl3s">2 раза в неделю, месяц</div>
-        <div class="price"><b data-p="p8"></b><s data-p="p8o"></s></div><div class="per" data-p="p8per"></div>
-        <ul><li data-i="pl3a">Всё из «Продвинутого»</li><li data-i="pl3b">Сопровождение вашего проекта</li><li data-i="pl3c">Связь в мессенджере</li><li data-i="pl3d">Приоритет в расписании</li><li data-i="pl3e">Книга «Теория музыки» в подарок</li></ul>
-        <a class="btn line" href="#contact" data-plan="Пакет 8 занятий" data-i="pl_btn3">Выбрать пакет</a></div>
-      <div class="plan" style="--c:var(--t2)"><div class="k" data-i="pl4k">Менторство</div><h3 data-i="pl4h">Полное сопровождение</h3><div class="sub" data-i="pl4s">Месяц</div>
-        <div class="price"><b data-p="mentor"></b></div><div class="per" data-i="pl4per">в месяц</div>
-        <ul><li data-i="pl4a">До 10 занятий в месяц</li><li data-i="pl4b">Работа над вашим проектом или программой</li><li data-i="pl4c">Ежедневная обратная связь</li><li data-i="pl4d">Все материалы школы</li><li data-i="pl4e">Книга «Теория музыки» в подарок</li></ul>
-        <a class="btn line" href="#contact" data-plan="Менторство" data-i="pl_btn4">Обсудить формат</a></div>
-    </div>
-    <div class="pay"><b data-i="pay">Оплата:</b><span>Visa / Mastercard</span><span>PayPal</span><span>Wise</span><span>SEPA</span><span data-i="pay2">Карта UA</span><span data-i="pay4">Другой способ — напишите</span></div>
-    <p class="terms-note"><span data-i="tn">Условия оплаты, переносов и возврата —</span> <a href="legal.html#offer" data-i="tn_l">в договоре оферты</a>.</p>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="reviews">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eb" data-i="r_eb">Отзывы</span><h2 data-i="r_h">Что говорят ученики</h2></div><div class="rating"><b>5,0</b><span data-i="r_p">средняя оценка учеников на площадках, где я преподаю</span></div></div>
-    <div class="revs">
-      <div class="rev" style="--c:var(--t2)"><div class="who2"><span class="av">Э</span><div><b data-i="rv1n">Элина</b><small data-i="rv1s">Продакшн в Logic Pro</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv1a">Михаил — профессионал с большой буквы. Я занимаюсь аранжировкой в Logic Pro, не имея опыта и музыкального образования. Михаил объясняет всё очень спокойно, с огромным интересом, мотивацией и поддержкой. Складывается ощущение, что для него ваш результат так же важен, как и вам самим.</p>
-        <p data-i="rv1b">Уроки полностью подстраиваются под вас. Огромное спасибо, для меня он огромный мотиватор на этом нелёгком пути.</p></div>
-      <div class="rev" style="--c:var(--t8)"><div class="who2"><span class="av">В</span><div><b data-i="rv2n">Валерий</b><small data-i="rv2s">Подготовка к поступлению</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv2a">Сын поступает в вуз на звукорежиссуру, требовалась предэкзаменационная экспресс-подготовка по слуховому анализу фонограмм, по микшированию звука и консультации по творческому проекту. Очень понравилась работа Михаила, его рекомендации и умение профессионально донести нужный материал до ученика. Спасибо!</p></div>
-      <div class="rev" style="--c:var(--t1)"><div class="who2"><span class="av">Т</span><div><b data-i="rv3n">Татьяна</b><small data-i="rv3s">Logic Pro</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv3a">Стояла задача научиться работать в Logic Pro, чтобы самостоятельно обрабатывать практики медитации. Всего за две встречи Михаил рассказал про нужные инструменты программы и настроил пресеты, которыми я теперь пользуюсь сама. После каждой встречи присылал записи, к ним удобно возвращаться.</p></div>
-      <div class="rev" style="--c:var(--t5)"><div class="who2"><span class="av">И</span><div><b data-i="rv4n">Ирина</b><small data-i="rv4s">Саунд-дизайн</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv4a">Брали пару консультаций по саунд-дизайну, всем довольны. За пару занятий удалось выстроить понятную картину, с чего начинать и куда двигаться дальше. Всё вовремя, никаких переносов и накладок. Рекомендую!</p></div>
-      <div class="rev" style="--c:var(--t7)"><div class="who2"><span class="av">М</span><div><b data-i="rv5n">Милана</b><small data-i="rv5s">Аранжировка</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv5a">Михаил отличный профессионал и тонкий музыкант. У меня было сложное задание, и я благодарна за проведённую работу. Теперь я как композитор, похоже, нашла своего аранжировщика.</p></div>
-      <div class="rev" style="--c:var(--t5)"><div class="who2"><span class="av">Д</span><div><b data-i="rv6n">Дмитрий</b><small data-i="rv6s">Сведение</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv6a">Очень понравилось разбирать проекты и получать ответы на свои вопросы. Готов продолжать обучение дальше.</p></div>
-      <div class="rev" style="--c:var(--t1)"><div class="who2"><span class="av">А</span><div><b data-i="rv7n">Александр</b><small data-i="rv7s">Logic Pro и сведение</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv7a">Обучаемся, всё отлично! Прошли уже 5–7 занятий и продолжаем. Рекомендую, если нужно поднять навыки сведения. Профессионал своего дела!</p></div>
-      <div class="rev" style="--c:var(--t4)"><div class="who2"><span class="av">Д</span><div><b data-i="rv8n">Демьян</b><small data-i="rv8s">Саунд-дизайн</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv8a">Занятия максимально крутые и эффективные!</p></div>
-      <div class="rev" style="--c:var(--t2)"><div class="who2"><span class="av">А</span><div><b data-i="rv9n">Александра</b><small data-i="rv9s">Композиция</small></div><span class="stars">★★★★★</span></div>
-        <p data-i="rv9a">Шикарный специалист! Однозначно рекомендую!</p></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="about">
-  <div class="wrap about">
-    <div class="pic"><img src="img/about.jpg" alt="Михаил Корсун с мандолиной у моря" data-alt="alt3" loading="lazy"></div>
-    <div>
-      <span class="eb" data-i="a_eb">Обо мне</span>
-      <h2 data-ih="a_h">Михаил <em>Корсун</em></h2>
-      <p style="margin-top:20px" data-i="a1">Композитор, мандолинист и педагог, 26 лет в музыке. Окончил Национальную музыкальную академию им. Чайковского в Киеве, был солистом оркестров, лауреат международных конкурсов.</p>
-      <p data-i="a2">Пишу музыку для кино, игр и трейлеров: мои альбомы выходят на Amadea Music Productions. В 2026 году выпустил альбом Silent Soul, записанный целиком на мандолине.</p>
-      <p data-i="a3">В школе нет шаблонных программ. На каждом занятии мы работаем с вашим материалом, вашей задачей и вашим уровнем, конкретно и по существу.</p>
-      <div class="stats">
-        <div class="stat"><b>26</b><span data-i="sa">лет в музыке</span></div>
-        <div class="stat"><b>300+</b><span data-i="sb">концертов</span></div>
-        <div class="stat"><b>1000+</b><span data-i="sc">часов музыки</span></div>
-        <div class="stat"><b>5,0</b><span data-i="sd">оценка учеников</span></div>
-      </div>
-      <div class="gal">
-        <figure class="w2"><img src="img/orchestra.jpg" alt="В оркестре народных инструментов" data-alt="alt4" loading="lazy"></figure>
-        <figure><img src="img/portrait.jpg" alt="Портрет с мандолиной" data-alt="alt6" loading="lazy"></figure>
-        <figure><img src="img/beach.jpg" alt="На берегу моря" data-alt="alt7" loading="lazy" style="object-position:50% 45%"></figure>
-        <figure class="w2"><img src="img/ensemble.jpg" alt="Ансамбль на концерте" data-alt="alt5" loading="lazy"></figure>
-        <figure class="w2"><img src="img/mandolin.jpg" alt="Игра на мандолине вечером" data-alt="alt8" loading="lazy"></figure>
-      </div>
-      <p style="margin-top:20px"><a style="color:var(--gold);font-weight:600;text-decoration:none" href="https://korsunmusic.com" target="_blank" rel="noopener" data-i="a_link">Моя музыка и работы: korsunmusic.com →</a></p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="contact">
-  <div class="wrap contact">
-    <div>
-      <span class="eb" data-i="c_eb">Записаться</span>
-      <h2 data-ih="c_h">Расскажите о своей <em>задаче</em></h2>
-      <p style="color:var(--mu);margin:18px 0 0;max-width:30em" data-i="c_p">Заполните форму, и я напишу вам в течение нескольких часов. Или напишите напрямую, как вам удобнее.</p>
-      <div class="direct">
-        <a href="https://www.instagram.com/korsun.music_school" target="_blank" rel="noopener" style="--c:var(--t7)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></i><span><b>Instagram</b><small data-i="ig">@korsun.music_school · Direct</small></span></a>
-        <a href="https://t.me/mike_korsun" target="_blank" rel="noopener" style="--c:var(--t1)"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></i><span><b>Telegram</b><small>@mike_korsun</small></span></a>
-        <a id="mail" href="#contact" style="--c:var(--gold)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><b>Email</b><small id="mailtxt">hello [at] korsunmusicschool.com</small></span></a>
-      </div>
-    </div>
-    <form id="f" novalidate>
-      <label><span data-i="f1">Имя *</span><input name="name" required autocomplete="name"></label>
-      <label><span data-i="f2">Email или Telegram *</span><input name="contact" required autocomplete="email"></label>
-      <label><span data-i="f3">Направление</span>
-        <select name="subject">
-          <option value="Logic Pro" data-i="o2">Саунд-продакшн в Logic Pro</option>
-          <option value="Оркестровка" data-i="o5">Оркестровка и аранжировка</option>
-          <option value="Теория музыки" data-i="o7">Теория музыки и сольфеджио</option>
-          <option value="Гармония" data-i="o6">Гармония</option>
-          <option value="Композиция" data-i="o4">Композиция и мелодика</option>
-          <option value="Сведение и мастеринг" data-i="o3">Сведение и мастеринг</option>
-          <option value="Мандолина" data-i="o1">Мандолина</option>
-          <option value="Подготовка к поступлению" data-i="o8">Подготовка к поступлению</option>
-          <option value="Менеджмент музыканта" data-i="o9">Менеджмент музыканта</option>
-          <option value="Не знаю, помогите выбрать" data-i="o10">Не знаю, помогите выбрать</option>
-        </select></label>
-      <label><span data-i="f4">Над чем работаете, с чего хотите начать</span><textarea name="message"></textarea></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="plan">
-      <button class="btn fill" type="submit" data-i="f_btn">Отправить заявку</button>
-      <div class="ok" id="ok" role="status" data-i="f_ok">Спасибо! Заявка отправлена, я напишу вам в ближайшее время.</div>
-      <div class="err" id="err" role="alert" data-i="f_err">Не получилось отправить. Напишите, пожалуйста, на почту или в Instagram.</div>
-      <p class="fine"><span data-i="f_priv">Отправляя заявку, вы соглашаетесь с</span> <a href="legal.html#privacy" data-i="f_privl">политикой конфиденциальности</a>.</p>
-    </form>
-  </div>
-</section>
+</div></section><div class="divider"></div>
+<section><div class="wrap"><div class="sec-head"><div><span class="eb">Главные программы</span><h2>Наставничество</h2></div><p>Месяц за месяцем ведём вас к результату: ваш трек или ваш голос.</p></div><div class="feat">
+<a class="fcard" href="mentorship.html" style="--c:var(--gold)"><div class="img"><img src="img/mike-studio.jpg" alt="Михаил Корсун в студии" style="object-position:50% 34%"></div><div class="tx"><span class="k">Михаил Корсун</span><h3>Logic Pro X Production.<br>Наставничество</h3><p>От идеи до выпущенного трека: композиция, гармония, аранжировка, продакшн и сведение в одной программе.</p><span class="more">Смотреть программу</span></div></a>
+<a class="fcard" href="vocal.html" style="--c:var(--pk)"><div class="img"><img src="img/v-sing.jpg" alt="Александра Корсун поёт" style="object-position:50% 46%"></div><div class="tx"><span class="k">Александра Корсун</span><h3>Вокальное<br>наставничество</h3><p>Эстрадный и академический вокал с нуля, для себя или к выступлению. Первая диагностика голоса бесплатно.</p><span class="more">Смотреть программу</span></div></a>
+</div></div></section><div class="divider"></div>
+<section id=dirs><div class="wrap"><div class="sec-head"><div><span class="eb">Направления</span><h2>Чему мы <em>учим</em></h2></div><p>Каждое направление можно брать отдельно или собрать в личную программу.</p></div><div class="grid3 dirs"><a class="card dcard" href="logic-pro.html" style="--c:var(--t1)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><path d="M6 12h5M8 15.5h7M13 12h4"/></svg></span><h3>Саунд-продакшн в Logic Pro</h3><p>Или в любой другой DAW: от идеи до готового трека</p><span class="more">Подробнее</span></a><a class="card dcard" href="vocal.html" style="--c:var(--pk)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><h3>Уроки вокала</h3><p>Эстрада и академический вокал с нуля, с Александрой Корсун</p><span class="more">Подробнее</span></a><a class="card dcard" href="composition.html" style="--c:var(--t2)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.4L15.5 5.3a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/><path d="M13.5 7.3l3.2 3.2"/><circle cx="17.5" cy="18" r="1.6"/><path d="M19.1 18V12.5"/></svg></span><h3>Композиция и мелодика</h3><p>Темы, которые запоминаются</p><span class="more">Подробнее</span></a><a class="card dcard" href="theory.html" style="--c:var(--yl)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5c2.8-1 5.6-1 8.5.8v13c-2.9-1.8-5.7-1.8-8.5-.8z"/><path d="M20.5 5.5c-2.8-1-5.6-1-8.5.8v13c2.9-1.8 5.7-1.8 8.5-.8z"/><path d="M6 10l1 .3M6 13l1 .3M17 10.3l1-.3M17 13.3l1-.3"/></svg></span><h3>Теория музыки и сольфеджио</h3><p>Академическая база, которую можно применить сразу</p><span class="more">Подробнее</span></a><a class="card dcard" href="orchestration.html" style="--c:var(--or)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L15.5 8.5"/><circle cx="17.5" cy="6.5" r="2.6"/><path d="M5 9c1.5-3 4-4.5 7-4.5M15 19.5c3-.3 5-2.4 5.5-5.5"/></svg></span><h3>Оркестровка и аранжировка</h3><p>Живой оркестр в DAW, кино и трейлеры</p><span class="more">Подробнее</span></a><a class="card dcard" href="harmony.html" style="--c:var(--t4)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 11h18M3 15h18M3 19h18" opacity=".45"/><ellipse cx="11" cy="17" rx="2.2" ry="1.6"/><ellipse cx="11" cy="13" rx="2.2" ry="1.6"/><ellipse cx="11" cy="9" rx="2.2" ry="1.6"/><path d="M13.2 17V4"/></svg></span><h3>Гармония</h3><p>Как перестать угадывать аккорды</p><span class="more">Подробнее</span></a><a class="card dcard" href="mandolin.html" style="--c:var(--rd)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 9.5L20 4M18.5 2.5l3 3"/><path d="M13.2 10.8c-2.5-2.5-7-2-8.7.9-1.8 3.1-.8 7.2 2 8.8 2.6 1.4 6.3.6 7.6-2.4 1-2.4.6-5.8-.9-7.3z"/><circle cx="9.3" cy="15" r="1.5"/></svg></span><h3>Мандолина</h3><p>Новичкам и тем, кто переходит с домры, скрипки, гитары</p><span class="more">Подробнее</span></a><a class="card dcard" href="mixing.html" style="--c:var(--t5)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M12 3v18M18 3v18" opacity=".5"/><rect x="4" y="13" width="4" height="3" rx="1"/><rect x="10" y="6" width="4" height="3" rx="1"/><rect x="16" y="10" width="4" height="3" rx="1"/></svg></span><h3>Сведение и мастеринг</h3><p>Почему трек звучит мутно и как это исправить</p><span class="more">Подробнее</span></a><a class="card dcard" href="admission.html" style="--c:var(--sv)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c3 2.2 8 2.2 11 0V11M21.5 9v5"/></svg></span><h3>Подготовка к поступлению</h3><p>Музыкальные вузы, колледжи, звукорежиссура</p><span class="more">Подробнее</span></a></div></div></section><div class="divider"></div>
+<section id=start><div class="wrap"><div class="sec-head"><div><span class="eb">Тест · 1 минута</span><h2>С чего вам <em>начать</em>?</h2></div><p>Четыре вопроса, и вы увидите, какое направление подходит под вашу цель. Ответ всегда можно изменить.</p></div><div class="quiz" id="quiz"><div class="prog"><i></i></div><div class="qbody"></div></div></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="sec-head"><div><span class="eb">Курсы</span><h2>Учиться в своём <em>темпе</em></h2></div><p>Короткие видеоуроки с анимацией, задания и проверка. Новые курсы выходят по очереди.</p></div><div class="grid3 dirs"><a class="card dcard" href="course-theory.html" style="--c:var(--yl)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5c2.8-1 5.6-1 8.5.8v13c-2.9-1.8-5.7-1.8-8.5-.8z"/><path d="M20.5 5.5c-2.8-1-5.6-1-8.5.8v13c2.9-1.8 5.7-1.8 8.5-.8z"/><path d="M6 10l1 .3M6 13l1 .3M17 10.3l1-.3M17 13.3l1-.3"/></svg></span><span class="lbl">Доступен</span><h3>Теория музыки для начинающих</h3><p>16 мини-уроков, по одному в день: звук, ноты, ритм, интервалы, лады и аккорды.</p><span class="more">К курсу</span></a><div class="card dcard" style="--c:var(--t4)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 11h18M3 15h18M3 19h18" opacity=".45"/><ellipse cx="11" cy="17" rx="2.2" ry="1.6"/><ellipse cx="11" cy="13" rx="2.2" ry="1.6"/><ellipse cx="11" cy="9" rx="2.2" ry="1.6"/><path d="M13.2 17V4"/></svg></span><span class="lbl soonl">В работе</span><h3>Гармония для практиков</h3><p>Функции, прогрессии, модуляции и гармонизация мелодий на практике.</p></div><div class="card dcard" style="--c:var(--or)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L15.5 8.5"/><circle cx="17.5" cy="6.5" r="2.6"/><path d="M5 9c1.5-3 4-4.5 7-4.5M15 19.5c3-.3 5-2.4 5.5-5.5"/></svg></span><span class="lbl soonl">В работе</span><h3>Оркестровка</h3><p>Группы оркестра, тембры и приёмы: как добиться живого звучания библиотек.</p></div><div class="card dcard" style="--c:var(--t2)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9 4.5-9 4.5-9-4.5z"/><path d="M3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" opacity=".7"/></svg></span><span class="lbl soonl">В работе</span><h3>Аранжировка</h3><p>Слои, развитие и драматургия: от наброска до полной аранжировки песни.</p></div><div class="card dcard" style="--c:var(--t1)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><path d="M6 12h5M8 15.5h7M13 12h4"/></svg></span><span class="lbl soonl">В работе</span><h3>Продакшн в Logic Pro</h3><p>Шаблоны, MIDI, саунд-дизайн и рабочий процесс от идеи до экспорта.</p></div><div class="card dcard" style="--c:var(--pk)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="lbl soonl">В работе</span><h3>Голос за 30 дней</h3><p>Курс Александры Корсун: дыхание, опора и первая песня за месяц.</p></div></div></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="sec-head"><div><span class="eb">Практикум</span><h2>Тренируйте слух и голос прямо в <em>браузере</em></h2></div><p>Бесплатные тренажёры: пять минут в день, и через месяц вы слышите музыку по-другому.</p></div><div class="ptools"><a class="ptool" href="practicum.html#ear" style="--c:var(--t5)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0c0 3-2.5 4-3 6.5-.4 2-1.8 3.5-3.7 3.5A3.3 3.3 0 0 1 7 15.7"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.4-1.4 1.7-1.6 3"/></svg></span><b>Интервалы и аккорды на слух</b></a><a class="ptool" href="practicum.html#prog" style="--c:var(--t4)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 11h18M3 15h18M3 19h18" opacity=".45"/><ellipse cx="11" cy="17" rx="2.2" ry="1.6"/><ellipse cx="11" cy="13" rx="2.2" ry="1.6"/><ellipse cx="11" cy="9" rx="2.2" ry="1.6"/><path d="M13.2 17V4"/></svg></span><b>Генератор прогрессий</b></a><a class="ptool" href="practicum.html#freqt" style="--c:var(--t1)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M12 3v18M18 3v18" opacity=".5"/><rect x="4" y="13" width="4" height="3" rx="1"/><rect x="10" y="6" width="4" height="3" rx="1"/><rect x="16" y="10" width="4" height="3" rx="1"/></svg></span><b>Частоты для сведения</b></a><a class="ptool" href="practicum.html#voice" style="--c:var(--pk)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5h10.5a2.5 2.5 0 1 0-2.5-2.5M3 12.5h15a3 3 0 1 1-3 3M3 16.5h7"/></svg></span><b>Дыхание для голоса</b></a><a class="ptool" href="practicum.html#warm" style="--c:var(--pk)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l3.5-6"/><circle cx="12" cy="17" r="1.2"/><path d="M7 11.5l.8.8M12 9v1M17 11.5l-.8.8"/></svg></span><b>Распевки и тюнер</b></a><a class="ptool" href="practicum.html#mand" style="--c:var(--rd)"><span class="icw"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 9.5L20 4M18.5 2.5l3 3"/><path d="M13.2 10.8c-2.5-2.5-7-2-8.7.9-1.8 3.1-.8 7.2 2 8.8 2.6 1.4 6.3.6 7.6-2.4 1-2.4.6-5.8-.9-7.3z"/><circle cx="9.3" cy="15" r="1.5"/></svg></span><b>Аккорды мандолины</b></a></div><div class="cta center" style="margin-top:28px"><a class="btn fill" href="practicum.html">Открыть практикум</a></div></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="sec-head"><div><span class="eb">Как начать</span><h2>От заявки до первого <em>урока</em></h2></div><p>Сначала разбираемся, что вам нужно, и только потом предлагаем формат.</p></div><div class="steps">
+<div class="step" style="--c:var(--yl)"><div class="k">ЗАЯВКА</div><h3>Вы пишете нам</h3><p>Через форму, почту, Instagram или запись в календаре. Пара слов о себе и о цели.</p></div>
+<div class="step" style="--c:var(--t1)"><div class="k">КОНСУЛЬТАЦИЯ</div><h3>25 минут бесплатно</h3><p>Встречаемся в Zoom и смотрим, где вы сейчас:</p><ul><li>ваш опыт и цель</li><li>ваш трек, игра или задание</li><li>что мешает двигаться дальше</li></ul></div>
+<div class="step" style="--c:var(--t2)"><div class="k">ЛИЧНЫЙ ПЛАН</div><h3>Программа под вашу цель</h3><p>После консультации присылаем план: с чего начинаем, какие направления и какой формат подойдёт.</p></div>
+<div class="step" style="--c:var(--t4)"><div class="k">ЗАНЯТИЯ</div><h3>Работаем по плану</h3><p>Индивидуальные уроки онлайн. После каждого:</p><ul><li>запись занятия</li><li>домашнее задание и разбор</li><li>связь между уроками</li></ul></div>
+</div></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="sec-head"><div><span class="eb">Отзывы</span><h2>Что говорят <em>ученики</em></h2></div></div><div class="revs">
+      <div class="rev" style="--c:var(--t2)"><div class="who2"><span class="av">Э</span><div><b>Элина</b><small>Продакшн в Logic Pro</small></div><span class="stars">★★★★★</span></div>
+        <p>Михаил — профессионал с большой буквы. Я занимаюсь аранжировкой в Logic Pro, не имея опыта и музыкального образования. Михаил объясняет всё очень спокойно, с огромным интересом, мотивацией и поддержкой. Складывается ощущение, что для него ваш результат так же важен, как и вам самим.</p>
+        <p>Уроки полностью подстраиваются под вас. Огромное спасибо, для меня он огромный мотиватор на этом нелёгком пути.</p></div>
+      <div class="rev" style="--c:var(--t8)"><div class="who2"><span class="av">В</span><div><b>Валерий</b><small>Подготовка к поступлению</small></div><span class="stars">★★★★★</span></div>
+        <p>Сын поступает в вуз на звукорежиссуру, требовалась предэкзаменационная экспресс-подготовка по слуховому анализу фонограмм, по микшированию звука и консультации по творческому проекту. Очень понравилась работа Михаила, его рекомендации и умение профессионально донести нужный материал до ученика. Спасибо!</p></div>
+      <div class="rev" style="--c:var(--t1)"><div class="who2"><span class="av">Т</span><div><b>Татьяна</b><small>Logic Pro</small></div><span class="stars">★★★★★</span></div>
+        <p>Стояла задача научиться работать в Logic Pro, чтобы самостоятельно обрабатывать практики медитации. Всего за две встречи Михаил рассказал про нужные инструменты программы и настроил пресеты, которыми я теперь пользуюсь сама. После каждой встречи присылал записи, к ним удобно возвращаться.</p></div>
+      <div class="rev" style="--c:var(--t5)"><div class="who2"><span class="av">И</span><div><b>Ирина</b><small>Саунд-дизайн</small></div><span class="stars">★★★★★</span></div>
+        <p>Брали пару консультаций по саунд-дизайну, всем довольны. За пару занятий удалось выстроить понятную картину, с чего начинать и куда двигаться дальше. Всё вовремя, никаких переносов и накладок. Рекомендую!</p></div>
+      <div class="rev" style="--c:var(--t7)"><div class="who2"><span class="av">М</span><div><b>Милана</b><small>Аранжировка</small></div><span class="stars">★★★★★</span></div>
+        <p>Михаил отличный профессионал и тонкий музыкант. У меня было сложное задание, и я благодарна за проведённую работу. Теперь я как композитор, похоже, нашла своего аранжировщика.</p></div>
+      <div class="rev" style="--c:var(--t5)"><div class="who2"><span class="av">Д</span><div><b>Дмитрий</b><small>Сведение</small></div><span class="stars">★★★★★</span></div>
+        <p>Очень понравилось разбирать проекты и получать ответы на свои вопросы. Готов продолжать обучение дальше.</p></div>
+</div><p style="margin-top:24px;text-align:center"><a class="btn line" href="reviews.html">Все отзывы</a></p></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="sec-head"><div><span class="eb">Блог</span><h2>Статьи о музыке и <em>звуке</em></h2></div><p>Разборы и опорные статьи по каждому направлению.</p></div><div class="grid3"><a class="card" href="blog-theory.html" style="--c:var(--yl)"><span class="lbl">ТЕОРИЯ · 9 минут</span><h3>Теория музыки для начинающих: полный путь</h3><p>С чего начать без музыкального образования и в каком порядке учить.</p><span class="more">Читать</span></a><a class="card" href="blog-mixing.html" style="--c:var(--t5)"><span class="lbl">СВЕДЕНИЕ · 8 минут</span><h3>Почему трек звучит мутно</h3><p>Маскировка частот и пять способов её убрать.</p><span class="more">Читать</span></a><a class="card" href="blog-mandolin.html" style="--c:var(--rd)"><span class="lbl">МАНДОЛИНА · 8 минут</span><h3>Мандолина с нуля</h3><p>Как выбрать инструмент и что играть в первый месяц.</p><span class="more">Читать</span></a></div></div></section><div class="divider"></div>
+<section><div class="wrap"><div class="band ctab"><div><span class="eb">Первый шаг</span><h2 style="margin-top:12px">Расскажите о своей <em>задаче</em></h2><p style="color:var(--mu);margin:14px 0 0;max-width:34em">Бесплатная консультация 25 минут в Zoom: разберём, где вы сейчас, и составим личный план. Без обязательств.</p></div>
+<div class="cta"><a class="btn fill" href="consultation.html">Записаться на консультацию</a></div></div></div></section>
 </main>
-
 <footer>
   <div class="wrap">
     <img class="flogo" src="img/logo-school.png" alt="KORSUN Music School" width="600" height="510" loading="lazy">
-    <q data-i="quote">Музыка — это осознанная система</q>
-    <nav><a href="#subjects" data-i="n1">Направления</a><a href="#prices" data-i="n2">Цены</a><a href="#reviews" data-i="n3">Отзывы</a><a href="https://korsunmusic.com" target="_blank" rel="noopener">korsunmusic.com</a><a href="https://t.me/korsun_music_school" target="_blank" rel="noopener" data-i="tgc">Telegram-канал</a></nav>
-    <div class="legal"><a href="legal.html#offer" data-i="lg1">Договор оферты</a><a href="legal.html#terms" data-i="lg2">Правила использования</a><a href="legal.html#privacy" data-i="lg3">Политика конфиденциальности</a></div>
-    <div>© 2026 KORSUN Music School · <span data-i="ft">Онлайн · индивидуально</span></div>
+    <q>Музыка — это осознанная система</q>
+    <div class="fsub"><p>Новые статьи, тренажёры и курсы школы — раз в пару недель на почту.</p><form class="sub" data-list="3" novalidate><input name="email" type="email" required placeholder="Ваш email" autocomplete="email" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn fill" type="submit">Подписаться</button><p class="sok" role="status">Готово! Проверьте почту.</p><p class="fine">Без спама. Отписаться можно в любом письме. <a href="legal.html#privacy">Конфиденциальность</a></p></form></div>
+    <nav><a href="directions.html" data-c="m2">Направления</a><a href="courses.html" data-c="m3">Курсы</a><a href="practicum.html" data-c="m4">Практикум</a><a href="blog.html" data-c="m5">Блог</a><a href="prices.html" data-c="m6">Цены</a><a href="teachers.html" data-c="m7">Преподаватели</a></nav>
+    <nav><a href="reviews.html" data-c="m9">Отзывы</a><a href="faq.html" data-c="m10">Вопросы</a><a href="materials.html" data-c="m11">Материалы</a><a href="consultation.html" data-c="m12">Консультация</a><a href="https://korsunmusic.com" target="_blank" rel="noopener">korsunmusic.com</a><a href="https://t.me/korsun_music_school" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3L2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.4 14.1l8.8-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg> Telegram</a><a href="https://www.instagram.com/korsun.music_school" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-3.3s0-2.1-.1-3.3c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.3-8.3a1.2 1.2 0 1 1-2.3 0 1.2 1.2 0 0 1 2.3 0z"/></svg> Instagram</a></nav>
+    <div class="legal"><a href="legal.html#offer" data-c="lg1">Договор оферты</a><a href="legal.html#terms" data-c="lg2">Правила использования</a><a href="legal.html#privacy" data-c="lg3">Политика конфиденциальности</a></div>
+    <div>© 2026 KORSUN Music School · <span data-c="ft">Онлайн · индивидуально</span></div>
   </div>
 </footer>
-
-<script src="i18n.js"></script>
-<script>
-/* Lead form: Google Apps Script web app that appends a row to the "Заявки школы" sheet and emails the school inbox. */
-const FORM_ENDPOINT='';
-const MAIL_USER='hello', MAIL_DOMAIN=['korsunmusicschool','com'].join('.');
-
-const PRICES={
-  usd:{single:'$35',p4:'$118',p4o:'$140',p4per:'$29.5',p8:'$212',p8o:'$280',p8per:'$26.5',mentor:'$295'},
-  eur:{single:'€32',p4:'€108',p4o:'€128',p4per:'€27',p8:'€194',p8o:'€256',p8per:'€24',mentor:'€270'},
-  uah:{single:'1 250 ₴',p4:'4 200 ₴',p4o:'5 000 ₴',p4per:'1 050 ₴',p8:'7 500 ₴',p8o:'10 000 ₴',p8per:'938 ₴',mentor:'10 500 ₴'},
-  rub:{single:'3 000 ₽',p4:'10 000 ₽',p4o:'12 000 ₽',p4per:'2 500 ₽',p8:'18 000 ₽',p8o:'24 000 ₽',p8per:'2 250 ₽',mentor:'25 000 ₽'}
-};
-const PER={ru:' за занятие',uk:' за заняття',en:' per lesson'};
-const TITLES={ru:'KORSUN Music School — индивидуальные уроки музыки онлайн',uk:'KORSUN Music School — індивідуальні уроки музики онлайн',en:'KORSUN Music School — one-to-one online music lessons'};
-
-const HTMLKEYS=new Set(['h1','s_h','a_h','c_h']);
-const RU={};
-document.querySelectorAll('[data-i],[data-ih]').forEach(el=>{const k=el.dataset.i||el.dataset.ih;if(!(k in RU))RU[k]=el.dataset.ih?el.innerHTML:el.textContent});
-document.querySelectorAll('[data-alt]').forEach(el=>{RU[el.dataset.alt]=el.alt});
-const DICT={ru:RU,uk:I18N.uk,en:I18N.en};
-let LANG='ru', CUR='usd';
-function renderPrices(){
-  const P=PRICES[CUR];
-  document.querySelectorAll('[data-p]').forEach(el=>{const k=el.dataset.p;el.textContent=k.endsWith('per')?(P[k]+PER[LANG]):P[k]});
-  document.querySelectorAll('#cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===CUR));
-}
-function setLang(l){
-  LANG=l;const D=DICT[l]||RU;
-  document.querySelectorAll('[data-i]').forEach(el=>{const v=D[el.dataset.i]??RU[el.dataset.i];if(v!=null)el.textContent=v});
-  document.querySelectorAll('[data-ih]').forEach(el=>{const v=D[el.dataset.ih]??RU[el.dataset.ih];if(v!=null)el.innerHTML=v});
-  document.querySelectorAll('[data-alt]').forEach(el=>{const v=D[el.dataset.alt];if(v)el.alt=v});
-  document.querySelectorAll('.rev').forEach(r=>{r.querySelector('.av').textContent=r.querySelector('.who2 b').textContent.trim().charAt(0)});
-  document.documentElement.lang=l;document.title=TITLES[l];
-  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
-  document.querySelectorAll('a[href^="legal.html"]').forEach(a=>{a.href='legal.html?lang='+l+a.hash});
-  renderPrices();
-  try{localStorage.setItem('lang',l)}catch(e){}
-}
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);history.replaceState(null,'',location.pathname+'#'+b.dataset.l)});
-document.querySelectorAll('#cur button').forEach(b=>b.onclick=()=>{CUR=b.dataset.cur;renderPrices();try{localStorage.setItem('cur',CUR)}catch(e){}});
-let start=null;const h=location.hash.slice(1);
-if(['ru','uk','en'].includes(h))start=h;
-if(!start){try{start=localStorage.getItem('lang')}catch(e){}}
-if(!start){const nl=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();start=/(^|,)uk/.test(nl)?'uk':/(^|,)(ru|be|kk)/.test(nl)?'ru':'en'}
-let savedCur=null;try{savedCur=localStorage.getItem('cur')}catch(e){}
-if(savedCur&&PRICES[savedCur])CUR=savedCur;else if(start==='uk')CUR='uah';
-setLang(start);
-
-document.querySelectorAll('.trk>button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement;const o=!t.classList.contains('open');t.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
-(function(){const el=document.getElementById('bar');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let n=0;setInterval(()=>{n++;const bar=Math.floor(n/4)%16+1,beat=n%4+1;el.textContent=String(bar).padStart(3,'0')+' . '+beat},625)})();
-
-const F=document.getElementById('f');
-document.querySelectorAll('a[data-c]').forEach(a=>a.addEventListener('click',()=>{const s=F.subject;[...s.options].forEach(o=>{if(o.value===a.dataset.c)s.value=o.value})}));
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{F.plan.value=a.dataset.plan+' ('+CUR.toUpperCase()+')'}));
-
-(function(){const m=document.getElementById('mail');document.getElementById('mailtxt').textContent=MAIL_USER+'@'+MAIL_DOMAIN;const go=()=>{m.href='mail'+'to:'+MAIL_USER+'@'+MAIL_DOMAIN+'?subject='+encodeURIComponent('KORSUN Music School')};['mouseenter','focus','touchstart','click'].forEach(e=>m.addEventListener(e,go,{passive:true}))})();
-
-F.addEventListener('submit',async e=>{
-  e.preventDefault();
-  document.getElementById('ok').style.display='none';document.getElementById('err').style.display='none';
-  if(F.website.value)return;
-  if(!F.name.value.trim()||!F.contact.value.trim()){(F.name.value.trim()?F.contact:F.name).focus();return}
-  const data={name:F.name.value.trim(),contact:F.contact.value.trim(),subject:F.subject.value,plan:F.plan.value,message:F.message.value.trim(),lang:LANG,currency:CUR.toUpperCase(),page:location.href};
-  const btn=F.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;
-  try{
-    if(!FORM_ENDPOINT)throw new Error('no endpoint');
-    await fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-    document.getElementById('ok').style.display='block';F.reset();
-  }catch(err){
-    document.getElementById('err').style.display='block';
-    const body=`${data.name}\n${data.contact}\n${data.subject}${data.plan?' · '+data.plan:''}\n\n${data.message}`;
-    location.href='mail'+'to:'+MAIL_USER+'@'+MAIL_DOMAIN+'?subject='+encodeURIComponent('Заявка: '+data.subject)+'&body='+encodeURIComponent(body);
-  }
-  btn.disabled=false;btn.style.opacity=1;
-});
-</script>
+<div class="cookie" id="cookie"><p>Сайт использует аналитику, чтобы понимать, какие страницы полезны. <a href="legal.html#privacy" style="color:var(--gold)">Подробнее</a></p><button class="btn line" id="ck-no" style="padding:9px 14px">Нет</button><button class="btn fill" id="ck-yes" style="padding:9px 14px">Хорошо</button></div>
+<script>window.GA_ID='';</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
