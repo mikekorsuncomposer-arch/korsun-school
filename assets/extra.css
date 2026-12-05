@@ -378,3 +378,20 @@ body:not(.vocal) footer form.sub .btn.fill{}
 @media (max-width:980px){.top .langs{display:none}}
 br.mbr{display:none}
 @media (max-width:600px){br.mbr{display:inline}}
+/* v7: language switcher spacing + mobile header (burger | brand | langs) */
+.langs{gap:8px}
+.langs b,.langs a,.langs span{padding:5px 9px;border-radius:7px;line-height:1;border:1px solid transparent}
+.langs a{color:var(--mu);text-decoration:none;border-color:var(--line-2);transition:color .2s,border-color .2s}
+.langs a:hover{color:var(--fg);border-color:var(--gold)}
+@media (max-width:980px){
+  .top .wrap{display:grid;grid-template-columns:40px 1fr auto;gap:10px}
+  .top .burger{order:-1;grid-column:1;grid-row:1}
+  .top .brand{grid-column:2;grid-row:1;justify-self:center;gap:7px}
+  .top .brand img{height:22px}
+  .top .brand span{font-size:14px}
+  .top .brand small{display:inline;font-size:10.5px;letter-spacing:.12em;margin-left:0}
+  .top .langs{display:flex;grid-column:3;grid-row:1;margin:0;gap:5px;font-size:11px}
+  .top .langs b,.top .langs a{padding:5px 6px}
+  .mnav .langs{display:none}
+}
+@media (max-width:420px){.top .brand img{display:none}}
