@@ -17,7 +17,7 @@
 ## Courses and free tools
 - [Video courses](https://korsunmusicschool.com/courses.html); [Music theory for beginners](https://korsunmusicschool.com/course-theory.html): 16 short lessons from zero.
 - [Practicum](https://korsunmusicschool.com/practicum.html): free browser ear-training — intervals and chords, progression generator, frequency trainer, vocal warm-ups and tuner, mandolin chords.
-- [Blog](https://korsunmusicschool.com/blog.html)
+- [Blog](https://korsunmusicschool.com/blog.html): long reads by Michael Korsun — organising music practice alongside a day job, mandolin today, composer vs performer, music industry in 2027, AI in music, how music knowledge is structured, what mentorship is, finishing a track.
 
 ## Practical
 - [Prices](https://korsunmusicschool.com/prices.html): single lessons, packages of 4 and 8, mentorship.
