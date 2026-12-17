@@ -63,15 +63,18 @@
 /* test */
 #mtest{margin-top:20px;padding:28px 24px;border-radius:20px;border:1px solid rgba(196,149,106,.35);background:linear-gradient(180deg,rgba(196,149,106,.08),rgba(255,255,255,.01))}
 #mtest h3{margin-top:0}
-.mt-q{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.mt-q p{margin:0 0 10px;font-weight:500}
-.mt-q .n{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;margin-right:6px}
-.mt-opts{display:flex;flex-wrap:wrap;gap:8px}
-.mt-opts label{cursor:pointer;padding:8px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.13);font-size:14px;transition:.15s}
-.mt-opts input{display:none}
-.mt-opts input:checked+span{color:#111}
-.mt-opts label:has(input:checked){background:var(--gold);border-color:var(--gold);color:#111}
-.mt-sec{margin:28px 0 4px;font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.mt-q{padding:22px 0;border-bottom:1px solid var(--line)}
+.mt-q p{text-indent:0!important;margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:clamp(20px,2vw,23px);line-height:1.3;color:var(--fg);letter-spacing:0}
+.mt-q .n{color:var(--gold);font-family:var(--serif);font-weight:500;font-size:.95em;margin-right:10px}
+.mt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mt-opts label{position:relative;display:flex;align-items:center;gap:12px;flex-direction:row;cursor:pointer;padding:13px 16px;border-radius:12px;letter-spacing:normal;text-transform:none;font-weight:500;border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--text);font-family:var(--f);font-size:15.5px;line-height:1.35;transition:border-color .2s,background .2s,color .2s}
+.mt-opts label::before{content:"";flex:0 0 16px;height:16px;border-radius:50%;border:1.5px solid var(--mu-2);transition:.2s}
+.mt-opts label:hover{border-color:rgba(220,189,130,.55);background:rgba(220,189,130,.05);color:var(--fg)}
+.mt-opts input{position:absolute;opacity:0;pointer-events:none}
+.mt-opts label:has(input:checked){border-color:var(--gold);background:rgba(220,189,130,.11);color:var(--fg)}
+.mt-opts label:has(input:checked)::before{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 45%,transparent 50%)}
+.mt-opts label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.mt-sec{margin:34px 0 2px;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--gold);letter-spacing:0}
 #mt-go{margin-top:24px}
 #mt-res{display:none;margin-top:30px}
 #mt-res .bar{height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 14px}
