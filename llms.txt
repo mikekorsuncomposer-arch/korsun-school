@@ -16,6 +16,7 @@
 
 ## Courses and free tools
 - [Video courses](https://korsunmusicschool.com/courses.html); [Music theory for beginners](https://korsunmusicschool.com/course-theory.html): 16 short lessons from zero.
+- [Entrance test / Входной тест](https://korsunmusicschool.com/diagnostic.html): free 71-item diagnostic test for musicians (Russian) - rhythm, theory, ear training with audio, harmony, form, arrangement and orchestration, DAW and mixing; IELTS-style 0-9 band per skill and a gap map. Used by the school before starting lessons.
 - [Practicum](https://korsunmusicschool.com/practicum.html): free browser ear-training — intervals and chords, progression generator, frequency trainer, vocal warm-ups and tuner, mandolin chords.
 - [Blog](https://korsunmusicschool.com/blog.html): long reads by Michael Korsun — organising music practice alongside a day job, mandolin today, composer vs performer, music industry in 2027, AI in music, how music knowledge is structured, what mentorship is, finishing a track.
 
