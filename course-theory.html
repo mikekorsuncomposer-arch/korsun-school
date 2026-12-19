@@ -43,10 +43,10 @@
 .ct-list li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:5px;border-left:1.6px solid var(--gold);border-bottom:1.6px solid var(--gold);transform:rotate(-45deg)}
 .ct-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
 .ct-steps .card{counter-increment:s}.ct-steps .card::after{content:counter(s);position:absolute;right:18px;top:12px;font:700 40px var(--f);color:rgba(255,255,255,.06)}
-.ct-author{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.ct-author{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center}.ct-author .ct-ph{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px var(--line-2)}
 .ct-author .av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:700 28px var(--f);color:var(--gold);border:1px solid rgba(220,189,130,.4);background:rgba(220,189,130,.06)}
 .ct-author p{color:var(--mu);margin:8px 0 0;line-height:1.65;max-width:44em}
-@media(max-width:900px){.ct-hero{grid-template-columns:1fr}.ct-hero .cover{max-width:170px;order:-1}.ct-stats{grid-template-columns:repeat(2,1fr)}.ct-pages{grid-template-columns:repeat(3,1fr);gap:8px}.ct-toc,.ct-list,.ct-steps{grid-template-columns:1fr}}
+@media(max-width:900px){.ct-hero{grid-template-columns:1fr}.ct-hero .cover{max-width:170px;order:-1}.ct-stats{grid-template-columns:repeat(2,1fr)}.ct-pages{grid-template-columns:repeat(3,1fr);gap:8px}.ct-toc,.ct-list,.ct-steps,.ct-author{grid-template-columns:1fr}.ct-author .ct-ph{max-width:260px}}
 </style>
 </head>
 <body class="">
@@ -118,7 +118,7 @@
 <div class="card" style="--c:var(--t5)"><h3>Занимаетесь</h3><p>Вводите код на <a href="theory-lab.html" style="color:var(--gold)">странице тренажёра</a> один раз и проходите главы в своём темпе.</p></div>
 </div></div></section><div class="divider"></div>
 
-<section><div class="wrap"><div class="ct-author"><div class="av">МК</div><div><span class="eb">Автор</span><h2 style="margin:10px 0 0">Михаил <em>Корсун</em></h2>
+<section><div class="wrap"><div class="ct-author"><img class="ct-ph" src="img/mike-studio.webp" alt="Михаил Корсун в студии" loading="lazy" width="864" height="1184"><div><span class="eb">Автор</span><h2 style="margin:10px 0 0">Михаил <em>Корсун</em></h2>
 <p>Композитор, мандолинист и педагог, 26 лет в музыке. Окончил Национальную музыкальную академию в Киеве, лауреат международных конкурсов. Пишет музыку для кино, игр и трейлеров, альбомы выходят на Amadea Music Productions. Книга собрана из лучших западных и отечественных учебников и проверена на учениках школы.</p>
 <p><a href="teachers.html" style="color:var(--gold)">Подробнее о преподавателях</a></p></div></div></div></section><div class="divider"></div>
 
