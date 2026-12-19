@@ -88,3 +88,24 @@
 .kl input[type=range]{-webkit-appearance:auto;appearance:auto;padding:0;background:none;border:0;width:auto;height:auto}
 .kl .kq,.kl .w{text-align:left}
 .kl .kopts:has(.gridopt){grid-template-columns:1fr}
+/* rhythm & groove */
+.rgx .rgtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.kl .rgw{overflow-x:auto;padding:4px 0 8px;margin-top:10px}
+.kl .rgg{min-width:560px;display:flex;flex-direction:column;gap:4px}
+.kl .rgr{display:grid;grid-template-columns:86px repeat(var(--n,16),1fr);gap:3px;align-items:center}
+.kl .rgg:has(.rgr button:nth-child(18)) .rgr{--n:32}
+.kl .rgr .rl{font:600 12px var(--f);color:var(--mu)}
+.kl .rgr.hd i{font:600 11px var(--mono);color:var(--mu-2);text-align:center;font-style:normal}.kl .rgr.hd i.b{color:var(--gold)}
+.kl .rgr .c{all:unset;cursor:pointer;height:34px;border-radius:5px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.kl .rgr .c.b{box-shadow:inset 2px 0 0 rgba(220,189,130,.6),inset 0 0 0 1px var(--line)}
+.kl .rgr .c.on{background:var(--gold)}.kl .rgr .c.gh{background:rgba(220,189,130,.38)}
+.kl .rgr .c.now{outline:2px solid #fff;outline-offset:-2px}
+.kl .rgg.checked .c.ok{box-shadow:inset 0 0 0 2px var(--ok)}.kl .rgg.checked .c.bad{box-shadow:inset 0 0 0 2px var(--bad)}.kl .rgg.checked .c.miss{box-shadow:inset 0 0 0 2px var(--bad);background:rgba(222,143,143,.15)}
+.kl .tap{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;max-width:420px;height:150px;margin:16px auto 6px;border-radius:22px;background:var(--panel);border:1px solid var(--line-2);font:700 22px var(--f);color:var(--fg);user-select:none;touch-action:manipulation;transition:transform .06s}
+.kl .tap.hit{transform:scale(.97);background:rgba(220,189,130,.18);border-color:var(--gold)}
+.kl .tapout{text-align:center;color:var(--mu)}
+.kl .tapbars{display:flex;gap:4px;justify-content:center;align-items:center;height:100px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin:10px 0;background:linear-gradient(transparent 49.5%,rgba(255,255,255,.18) 49.5%,rgba(255,255,255,.18) 50.5%,transparent 50.5%)}
+.kl .tapbars i{width:10px;border-radius:3px}
+.kl .tapst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kl .tapst span{background:var(--panel);border-radius:12px;padding:12px;display:flex;flex-direction:column;font-size:12.5px;color:var(--mu)}.kl .tapst b{font-size:20px;color:var(--fg)}
+@media(max-width:560px){.kl .rgg{min-width:0}.kl .rgg:has(.rgr button:nth-child(18)){min-width:640px}.kl .rgr{grid-template-columns:50px repeat(var(--n,16),1fr);gap:2px}.kl .rgr .rl{font-size:10.5px}.kl .rgr .c{height:28px;border-radius:4px}.kl .rgr.hd i{font-size:9.5px}.kl .tapst{grid-template-columns:1fr}}
+.kl .taplg{text-align:center;font-size:12px;color:var(--mu);margin:0 0 10px}.kl .taplg span{margin:0 8px}

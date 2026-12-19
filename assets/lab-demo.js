@@ -59,6 +59,7 @@ function drum(kind,t,vel=1){const a=ac();if(kind==='k'){const o=a.createOscillat
 /* ---------- staff (SVG, Bravura glyphs) ---------- */
 const SP=10; // staff space px
 function glyph(k,x,y,sc=1,cls=''){const s=SP/250*sc;return `<path class="${cls}" d="${GL[k]}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s},${-s})"/>`}
+const keyAcc=(k,l)=>{if(!k)return 0;const ord=k>0?[3,0,4,1,5,2,6]:[6,2,5,1,4,0,3];return ord.slice(0,Math.abs(k)).includes(l)?(k>0?1:-1):0};
 const SIGPOS={g:{s:[38,35,39,36,33,37,34],f:[34,37,33,36,32,35,31]},f:{s:[24,21,25,22,19,23,20],f:[20,23,19,22,18,21,17]}}; // diatonic steps
 /* items: [{notes:[note], x?}], opts {clef, key, w, mark:{i:'ok'|'bad'}} */
 function staff(items,o={}){const clef=o.clef||'g',w=o.w||260,top=36,bot=top+4*SP,H=o.h||124;const base=clef==='g'?30:18;
@@ -73,7 +74,7 @@ function staff(items,o={}){const clef=o.clef||'g',w=o.w||260,top=36,bot=top+4*SP
   for(let st=base+10;st<=hi;st+=2)s+=`<line class="sl" x1="${xx-5}" x2="${xx+16}" y1="${Y(st)}" y2="${Y(st)}"/>`;
   const sorted=it.notes.slice().sort((a,b)=>stepOf(a)-stepOf(b));let prev=-99,accLevel=0;
   sorted.forEach((nt,j)=>{const st=stepOf(nt);let nx=xx;if(st-prev===1){nx=xx+11.5;prev=-99}else prev=st;
-   if(nt.a){const ax=xx-14-accLevel*9;accLevel=(accLevel+1)%2;s+=glyph(nt.a>0?'sh':'fl',ax,Y(st),1,cls)}
+   const ka=keyAcc(k,nt.l);if(nt.a!==ka){const ax=xx-14-accLevel*9;accLevel=(accLevel+1)%2;s+=glyph(nt.a>0?'sh':nt.a<0?'fl':'na',ax,Y(st),1,cls)}
    s+=glyph(it.dur==='w'?'nw':'nb',nx,Y(st),1,cls)});
   if(it.dur!=='w'){const up=(lo+hi)/2<base+4;const sx=up?xx+11.2:xx+.6;const y1=up?Y(lo):Y(hi),y2=up?Y(hi)-34:Y(lo)+34;s+=`<line class="stem ${cls}" x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}"/>`}
  });
