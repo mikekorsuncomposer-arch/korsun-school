@@ -342,10 +342,25 @@ if(EX){
 }
 })();
 
-/* ===== cookie consent + GA (только если задан GA_ID) ===== */
+/* ===== cookie consent + Яндекс Метрика (+ GA, если задан GA_ID) ===== */
 (function(){
-  const id=window.GA_ID;if(!id)return;
-  const load=()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id,{anonymize_ip:true})};
+  const YM=window.YM_ID||115213631, GA=window.GA_ID;
+  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=1*new Date();
+  const goal=n=>{try{ym(YM,'reachGoal',n)}catch(e){}};
+  let loaded=false;
+  const load=()=>{if(loaded)return;loaded=true;
+    const s=document.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(s);
+    ym(YM,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+    if(GA){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{anonymize_ip:true})}};
+  document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
+    if(/academy\.korsunmusicschool\.com/.test(h))goal('cabinet');
+    else if(/tribute\.tg/.test(h))goal('pay_click');
+    else if(/t\.me\//.test(h))goal('telegram');
+    else if(/instagram\.com/.test(h))goal('instagram');
+    else if(/consultation\.html/.test(h))goal('consult_click');
+    else if(a.id==='dg-go')goal('test_done');
+  },true);
+  document.addEventListener('submit',e=>{const f=e.target;if(f.classList.contains('lead'))goal('lead_form');else if(f.classList.contains('sub'))goal('subscribe')},true);
   let c=null;try{c=localStorage.getItem('ck')}catch(e){}
   if(c==='y')return load();if(c==='n')return;
   const b=document.getElementById('cookie');if(!b)return;b.classList.add('show');
