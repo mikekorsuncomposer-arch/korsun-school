@@ -3,6 +3,18 @@
 const MAIL_USER='hello', MAIL_DOMAIN=['korsunmusicschool','com'].join('.');
 const FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbzQqop_u3FVb33QxCITSoai37GNxj8PMYvqQ8omMGQMal8Tq1ufSlR_Yniip08xgKqT-A/exec';
 
+/* ---- bot protection for forms: Cloudflare Turnstile (invisible for most visitors) ---- */
+const TS_KEY='0x4AAAAAAG5ECN1O2mKn3zYa';
+let TSP=null;
+function tsLoad(){return TSP||(TSP=new Promise((res,rej)=>{if(window.turnstile)return res(window.turnstile);window.__ksTsLoad=()=>res(window.turnstile);const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__ksTsLoad';s.async=true;s.onerror=()=>{TSP=null;rej(new Error('ts'))};document.head.appendChild(s)}))}
+function tsToken(box){return tsLoad().then(ts=>new Promise((res,rej)=>{let b=box.querySelector(':scope > .ts-box');if(!b){b=document.createElement('div');b.className='ts-box';box.appendChild(b)}
+  if(box._tsId!=null){try{ts.remove(box._tsId)}catch(x){}box._tsId=null}
+  let fin=false;const ok=t=>{if(!fin){fin=true;res(t)}},no=()=>{if(!fin){fin=true;rej(new Error('ts'))}};
+  box._tsId=ts.render(b,{sitekey:TS_KEY,appearance:'interaction-only',callback:ok,'error-callback':no,'timeout-callback':no});
+  setTimeout(no,90000)}))}
+window.ksTs=tsToken;
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('form.lead,form.sub,.dg-send'))tsLoad().catch(()=>{})});
+
 /* ---- prices: three tiers, currency by country ---- */
 const T={
  pro:{usd:{single:'$35',p4:'$118',p4o:'$140',p4per:'$29.5',p8:'$212',p8o:'$280',p8per:'$26.5',mentor:'$295'},
@@ -78,6 +90,7 @@ document.querySelectorAll('form.lead').forEach(F=>{
     const data={name:F.name.value.trim(),contact:F.contact.value.trim(),subject:F.subject?F.subject.value:'',plan:F.plan?F.plan.value:'',message:F.message?F.message.value.trim():'',lang:window.LANG,currency:CUR.toUpperCase(),page:location.href};
     try{
       if(!FORM_ENDPOINT)throw new Error('no endpoint');
+      data.ts=await tsToken(F);
       await fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
       ok.style.display='block';F.reset();
     }catch(x){
@@ -389,7 +402,7 @@ if(EX){
     e.preventDefault();if(F.website&&F.website.value)return;
     const em=F.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){F.email.focus();F.email.setCustomValidity('Проверьте email');F.email.reportValidity();F.email.setCustomValidity('');return}
     const b=F.querySelector('button');b.disabled=true;
-    try{await fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'subscribe',list:+F.dataset.list,email:em,name:F.name&&F.name.value?F.name.value.trim():'',page:location.href})})}catch(x){}
+    try{const ts=await tsToken(F);await fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts,type:'subscribe',list:+F.dataset.list,email:em,name:F.name&&F.name.value?F.name.value.trim():'',page:location.href})})}catch(x){}
     F.classList.add('done');b.disabled=false;F.reset();
   }));
 })();

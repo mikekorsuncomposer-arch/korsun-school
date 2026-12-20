@@ -292,7 +292,7 @@ document.getElementById('dg-go').addEventListener('click',()=>{
  document.getElementById('dg-rs').onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}location.reload()};
  document.getElementById('dg-s').onclick=async e=>{const nm=document.getElementById('dg-n'),ct=document.getElementById('dg-c');if(!nm.value.trim()){nm.focus();return}if(!ct.value.trim()){ct.focus();return}
   const EP=(typeof FORM_ENDPOINT!=='undefined'&&FORM_ENDPOINT)||'https://script.google.com/macros/s/AKfycbzQqop_u3FVb33QxCITSoai37GNxj8PMYvqQ8omMGQMal8Tq1ufSlR_Yniip08xgKqT-A/exec';
-  e.target.disabled=true;try{await fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm.value.trim(),contact:ct.value.trim(),subject:'Входной тест',plan:fmt(overall)+' '+L[1],message:LAST,lang:'ru',page:location.href})});document.getElementById('dg-ok').style.display='block'}catch(x){location.href='mailto:hello@korsunmusicschool.com?subject='+encodeURIComponent('Входной тест')+'&body='+encodeURIComponent(nm.value+'\n'+ct.value+'\n\n'+LAST)}};
+  e.target.disabled=true;try{const ts=window.ksTs?await window.ksTs(e.target.closest('.dg-send')):'';await fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts,name:nm.value.trim(),contact:ct.value.trim(),subject:'Входной тест',plan:fmt(overall)+' '+L[1],message:LAST,lang:'ru',page:location.href})});document.getElementById('dg-ok').style.display='block'}catch(x){location.href='mailto:hello@korsunmusicschool.com?subject='+encodeURIComponent('Входной тест')+'&body='+encodeURIComponent(nm.value+'\n'+ct.value+'\n\n'+LAST)}};
 });
 })();
 </script>

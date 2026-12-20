@@ -400,3 +400,5 @@ br.mbr{display:none}
 .top .cab svg{width:15px;height:15px}.top .cab:hover{color:#f3f1ec;border-color:rgba(220,189,130,.5)}
 .top .cab span{display:none}.top .cab{padding:7px}
 @media(max-width:1180px){.top .cab{display:none}}
+
+.ts-box{flex-basis:100%;width:100%;display:flex;justify-content:center}.ts-box:empty{display:none}
