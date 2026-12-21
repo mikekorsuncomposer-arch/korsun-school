@@ -402,3 +402,42 @@ br.mbr{display:none}
 @media(max-width:1180px){.top .cab{display:none}}
 
 .ts-box{flex-basis:100%;width:100%;display:flex;justify-content:center}.ts-box:empty{display:none}
+
+/* ===== Compact mobile layer (Dec 2026): smaller type and spacing, swipeable reviews/articles ===== */
+@media (max-width:640px){
+  body{font-size:15px;line-height:1.55}
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  section{padding-block:40px}
+  h1,.hero h1,.phero h1{font-size:clamp(26px,7.6vw,34px)!important;line-height:1.12;letter-spacing:-.02em}
+  h2{font-size:clamp(22px,6.2vw,28px)!important;line-height:1.18}
+  h3{font-size:17px}
+  .sec-head{margin-bottom:18px;gap:8px}
+  .sec-head p,.hero p,.phero p{font-size:14.5px;line-height:1.5}
+  .btn{padding:11px 16px;font-size:14px}
+  .card,.step,.rev,.stage,.plan,.pain{padding:16px 14px;border-radius:14px}
+  .card p,.step p,.rev p,.plan p,.pain p{font-size:14px;line-height:1.5}
+  .card ul,.step ul,.plan ul{font-size:13.5px}
+  .grid3,.grid2,.steps,.plans,.feat,.ptools{gap:10px}
+  .ptool{padding:14px 8px}.ptool b{font-size:13.5px}
+  .icw{transform:scale(.85)}
+  .fcard .img{aspect-ratio:16/10!important}
+  .fcard .tx{padding:16px 16px 18px;gap:6px}
+  .fcard h3{font-size:20px}
+  .fcard p{font-size:14px}
+  .duo{margin-top:24px}
+  .hero2 .lcd{transform:scale(.85);transform-origin:center}
+  .arr{margin-top:26px}
+  .lane,.th{min-height:0}
+  .divider{margin-block:0}
+  /* swipeable reviews */
+  .revs{columns:auto;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-14px;padding:2px 14px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .revs::-webkit-scrollbar{display:none}
+  .rev{flex:0 0 86%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column}
+  .rev p{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+  /* swipeable article cards (blog teaser grids, not direction grids) */
+  .grid3.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-14px;padding:2px 14px 10px;scrollbar-width:none}
+  .grid3.swipe::-webkit-scrollbar{display:none}
+  .grid3.swipe>*{flex:0 0 80%;scroll-snap-align:center}
+  footer{font-size:13px}
+}
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){.revs,.grid3{scroll-behavior:smooth}}
