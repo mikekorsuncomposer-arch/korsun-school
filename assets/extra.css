@@ -441,3 +441,7 @@ br.mbr{display:none}
   footer{font-size:13px}
 }
 @media (max-width:640px) and (prefers-reduced-motion:no-preference){.revs,.grid3{scroll-behavior:smooth}}
+
+/* phones: wide tables scroll inside the text column instead of stretching the page */
+@media(max-width:760px){main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+main .dg-opts input[type=radio],main .dg-opts input[type=checkbox]{width:1px;height:1px;padding:0;margin:0}
