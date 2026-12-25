@@ -445,3 +445,21 @@ br.mbr{display:none}
 /* phones: wide tables scroll inside the text column instead of stretching the page */
 @media(max-width:760px){main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 main .dg-opts input[type=radio],main .dg-opts input[type=checkbox]{width:1px;height:1px;padding:0;margin:0}
+
+/* ===== Dynamics (Dec 2026): headline reveal, eyebrow line, directions belt ===== */
+.hero h1 .kw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .kw>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d)*70ms + 100ms)}
+.hero h1.kin .kw>span{transform:none}
+.js .sec-head.rv .eb::before{width:0;transition:width .8s cubic-bezier(.2,.7,.2,1) .2s}
+.js .sec-head.rv.in .eb::before{width:18px}
+.belt{overflow:hidden;padding:22px 0;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.belt .bt{display:flex;width:max-content;animation:beltmv 52s linear infinite}
+.belt:hover .bt{animation-play-state:paused}
+.belt .bt>div{display:flex}
+.belt a,.belt span{font:500 clamp(15px,1.5vw,19px)/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d9d2c4;white-space:nowrap;padding:0 26px;position:relative;text-decoration:none}
+.belt a:hover{color:var(--gold)}
+.belt a:after,.belt span:after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--gold);opacity:.7}
+.belt a.v:after{background:var(--pk,#e7a3b8)}
+@keyframes beltmv{to{transform:translateX(-50%)}}
+@media (max-width:640px){.belt{padding:16px 0}.belt .bt{animation-duration:36s}}
+@media (prefers-reduced-motion:reduce){.belt .bt{animation:none;flex-wrap:wrap;width:auto}.belt .bt>div[aria-hidden]{display:none}.hero h1 .kw>span{transform:none}}
