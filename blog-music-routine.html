@@ -266,8 +266,12 @@ r+=`<h3 style="margin-top:28px">План на первые две недели</
 <div><span><b>Неделя 2.</b> Добавьте упражнения по пробелу «${NAMES[top[1]]}» и выберите один проект, который доведёте до конца${+A.finish==1?': первый законченный трек сейчас важнее любой новой теории':''}.</span></div>
 <div><span><b>Конец недели 2.</b> Итог и корректировка плана. Если чувствуете, что застряли на одном месте, это нормально: обсудим на консультации.</span></div>
 </div>`;
-r+=`<div class="tip lm-noprint" style="margin-top:26px"><b>Что дальше.</b> Это первая версия вашего плана. На <a href="consultation.html" style="color:var(--gold)">бесплатной консультации</a> (25 минут, Zoom) мы детализируем его под вашу цель и график, а на <a href="mentorship.html" style="color:var(--gold)">менторстве</a> я сопровождаю выполнение и корректирую план каждую неделю.</div><p class="lm-noprint" style="margin-top:18px"><button class="btn" type="button" onclick="window.print()">Сохранить план в PDF</button> <a class="btn fill" href="consultation.html">Записаться на консультацию</a></p>`;
+r+=`<div class="tip lm-noprint" style="margin-top:26px"><b>Что дальше.</b> Это первая версия вашего плана. На <a href="consultation.html" style="color:var(--gold)">бесплатной консультации</a> (25 минут, Zoom) мы детализируем его под вашу цель и график, а на <a href="mentorship.html" style="color:var(--gold)">менторстве</a> я сопровождаю выполнение и корректирую план каждую неделю.</div><p class="lm-noprint" style="margin-top:18px"><a class="btn fill" id="mt-save" href="#">Сохранить план в личный кабинет</a> <button class="btn" type="button" onclick="window.print()">Сохранить план в PDF</button> <a class="btn" href="consultation.html">Записаться на консультацию</a></p><p class="lm-noprint" style="font-size:14px;color:var(--mu,#9a978f);margin-top:8px">Для учеников школы: план откроется в кабинете на «Обзоре» и сам подставится в Домашнее задание.</p>`;
 const res=document.getElementById('mt-res');res.innerHTML=r;res.style.display='block';res.scrollIntoView({behavior:'smooth'});
+const pl={v:1,g:A.goal,h:hrs,w:A.when,f:+A.finish,s:Object.fromEntries(Object.keys(sc).map(k=>[k,Math.round((sc[k]-1)/2*100)])),t:top,k:week};
+const b64=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(pl)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+try{localStorage.setItem('korsunRoutine',JSON.stringify(pl))}catch(e){}
+const sv=document.getElementById('mt-save');if(sv)sv.href='https://academy.korsunmusicschool.com/?routine='+b64;
 try{if(window.zaraz||window.gtag){}}catch(e){}
 };
 })();
